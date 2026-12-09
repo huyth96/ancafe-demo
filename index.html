@@ -85,9 +85,9 @@ body.ready .loader b{opacity:0}
 .bar{position:relative;display:flex;justify-content:space-between;align-items:center;height:58px;padding:0 var(--pad);font-size:14px;font-weight:400;transition:background .45s,box-shadow .45s}
 .nav{display:flex;gap:clamp(14px,1.7vw,26px);align-items:center}
 .nav a{position:relative;padding:6px 0}
-.nav a:not(.cur)::after{content:"";position:absolute;left:0;bottom:2px;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.nav a::after{content:"";position:absolute;left:0;bottom:1px;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
 .nav a:hover::after{transform:scaleX(1);transform-origin:left}
-.nav .cur::before{content:"[ "}.nav .cur::after{content:" ]"}
+.nav a.cur::after{transform:scaleX(1);transform-origin:left}
 .cart-n{display:inline-grid;place-items:center;min-width:20px;height:20px;background:var(--ink);color:#fff;font-size:11px;font-weight:500;margin-left:7px;padding:0 5px;vertical-align:1px;transition:transform .4s var(--ease),background .4s,color .4s}
 .cart-n.pop{transform:scale(1.45);background:var(--pink);color:var(--ink)}
 .bar-logo{position:absolute;left:50%;top:50%;height:42px;transform:translate(-50%,-50%);opacity:0;transition:opacity .45s;pointer-events:none}
@@ -200,11 +200,11 @@ body.settled .model-img img{transition:none}
 .shop{padding:clamp(90px,10vw,160px) var(--m) clamp(70px,8vw,120px)}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap;padding:0 var(--pad);margin-bottom:clamp(30px,3.6vw,54px)}
 .sec-head .tag{display:block;margin-bottom:18px}
-.tabs{display:flex;gap:4px 22px;flex-wrap:wrap;font-weight:400;font-size:15.5px}
-.tab{padding:6px 0;color:var(--mute);transition:color .35s}
+.tabs{position:relative;display:flex;gap:4px 26px;flex-wrap:wrap;font-weight:400;font-size:15.5px}
+.tab{padding:6px 0 11px;color:var(--mute);transition:color .35s}
+.tab-ink{position:absolute;left:0;top:0;width:0;height:1.5px;background:var(--ink);pointer-events:none;transition:transform .55s var(--ease),width .55s var(--ease)}
 .tab:hover{color:var(--ink)}
 .tab.on{color:var(--ink)}
-.tab.on::before{content:"[ "}.tab.on::after{content:" ]"}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);transition:opacity .35s}
 .grid.out{opacity:0}
 .grid .card{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 14px 0}
@@ -754,7 +754,9 @@ function card(p, i, sizes) {
 }
 const TABS = [['nhan', 'Nhẫn'], ['hoa-tai', 'Hoa tai'], ['nhom-day-chuyen', 'Dây chuyền'], ['lac-tay', 'Lắc tay']];
 const grid = $('#grid'), tabsEl = $('#tabs'), more = $('#shopMore');
-tabsEl.innerHTML = TABS.map(([h, n], i) => `<button class="tab${i ? '' : ' on'}" role="tab" data-col="${h}">${n}</button>`).join('');
+tabsEl.innerHTML = TABS.map(([h, n], i) => `<button class="tab${i ? '' : ' on'}" role="tab" aria-selected="${!i}" data-col="${h}">${n}</button>`).join('') + '<i class="tab-ink" aria-hidden="true"></i>';
+const tabInk = $('.tab-ink', tabsEl);
+function moveInk() { const t = $('.tab.on', tabsEl); if (!t) return; tabInk.style.width = t.offsetWidth + 'px'; tabInk.style.transform = `translate(${t.offsetLeft}px,${t.offsetTop + t.offsetHeight - 2}px)`; }
 function fillGrid(col) {
   const [, name] = TABS.find(t => t[0] === col);
   const items = D.products[col].filter(p => p.p > 0 && p.i.length > 1).slice(0, 8);
@@ -765,7 +767,8 @@ function fillGrid(col) {
 }
 tabsEl.addEventListener('click', e => {
   const t = e.target.closest('.tab'); if (!t || t.classList.contains('on')) return;
-  $$('.tab', tabsEl).forEach(x => x.classList.toggle('on', x === t));
+  $$('.tab', tabsEl).forEach(x => { x.classList.toggle('on', x === t); x.setAttribute('aria-selected', x === t); });
+  moveInk();
   grid.classList.add('out');
   setTimeout(() => { fillGrid(t.dataset.col); grid.classList.remove('out'); queueMeasure(); }, 340);
 });
@@ -916,6 +919,8 @@ function measure() {
   steps = bsSteps.map(el => docTop(el) + el.offsetHeight / 2);
   bs = { top: docTop(bespoke), h: bespoke.offsetHeight };
   tickHalf = ticker.scrollWidth / 2 || 1;
+  spy = [['#top', 0], ['#cats', catsTop], ['#shop', docTop($('#shop'))], ['#bespoke', bs.top], ['#shop', docTop($('#gold'))], ['#story', docTop($('#story'))], ['#visit', docTop($('#visit'))]];
+  moveInk();
   lastY = -1;
 }
 // vuốt ngang trên điện thoại: thanh tiến độ + số đếm, và một lần nhích nhẹ để gợi ý vuốt được
@@ -949,10 +954,15 @@ let mT; const queueMeasure = () => { clearTimeout(mT); mT = setTimeout(measure, 
 addEventListener('resize', queueMeasure);
 new ResizeObserver(queueMeasure).observe(document.body);
 
+const navLinks = $$('.nav a[href^="#"]'); let spy = [], spyCur = '#top';
 let lastY = -1, prevY = scrollY, vel = 0, tickX = 0, tickDir = -1, bsOn = 0, cx = 0, cy = 0, tx = 0, ty = 0;
 function update(y) {
   hdr.classList.toggle('scrolled', y > 40);
   if (!locked) { if (y > prevY + 3 && y > 500) hdr.classList.add('hide'); else if (y < prevY - 3 || y < 500) hdr.classList.remove('hide'); }
+  let sec = '#top'; for (const [h, t] of spy) if (y + vh * 0.45 >= t) sec = h;
+  if (sec !== spyCur) { spyCur = sec;
+    const hit = navLinks.find(a => a.getAttribute('href') === sec && !(vw <= 1100 && a.classList.contains('hide-m')));
+    if (hit) navLinks.forEach(a => a.classList.toggle('cur', a === hit)); }
   if (reduced) return;
   if (!pinOn && !nudged && y + vh * 0.62 > trackTop) nudge();
   const mid = y + vh / 2;
