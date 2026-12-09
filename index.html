@@ -793,14 +793,16 @@ const smooth = (() => {
   const on = fine && !reduced;
   const max = () => document.documentElement.scrollHeight - innerHeight;
   const stop = () => { running = false; };
-  function tick() {
+  let lt = 0;
+  function tick(ts) {
     if (!running) return;
-    cur += (target - cur) * 0.1;
+    const k = lt ? clamp((ts - lt) / 16.667, 0.2, 4) : 1; lt = ts;
+    cur += (target - cur) * (1 - Math.pow(0.78, k));
     if (Math.abs(target - cur) < 0.4) { cur = target; running = false; }
     scrollTo(0, cur);
     if (running) requestAnimationFrame(tick);
   }
-  function go() { if (!running) { running = true; cur = scrollY; requestAnimationFrame(tick); } }
+  function go() { if (!running) { running = true; cur = scrollY; lt = 0; requestAnimationFrame(tick); } }
   if (on) {
     addEventListener('wheel', e => {
       if (e.ctrlKey || locked || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
@@ -914,16 +916,18 @@ function update(y) {
     if (best !== bsOn) { bsSteps.forEach((s, i) => s.classList.toggle('on', i === best)); bsCount.textContent = `[ 0${best + 1} / 03 ]`; bsOn = best; }
   }
 }
-function frame() {
+let lastTs = 0;
+function frame(ts) {
+  const k = lastTs ? clamp((ts - lastTs) / 16.667, 0.2, 4) : 1; lastTs = ts;   // số "khung 60Hz" vừa trôi qua
   const y = scrollY, dy = y - prevY;
-  vel += (dy - vel) * 0.18;
+  vel += (dy / k - vel) * (1 - Math.pow(0.82, k));
   if (y !== lastY) { update(y); lastY = y; }
   if (!reduced) {
-    if (Math.abs(dy) > 0.5) tickDir = dy > 0 ? -1 : 1;
-    tickX += tickDir * (0.8 + Math.min(Math.abs(vel) * 0.34, 28));
+    if (Math.abs(dy) > 0.5 * k) tickDir = dy > 0 ? -1 : 1;
+    tickX += tickDir * (1.1 + Math.min(Math.abs(vel) * 0.34, 28)) * k;
     if (tickX <= -tickHalf) tickX += tickHalf; if (tickX > 0) tickX -= tickHalf;
     ticker.style.transform = `translate3d(${tickX.toFixed(1)}px,0,0) skewX(${clamp(-vel * 0.1, -4, 4).toFixed(2)}deg)`;
-    if (fine) { cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2; cursor.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`; }
+    if (fine) { const c = 1 - Math.pow(0.8, k); cx += (tx - cx) * c; cy += (ty - cy) * c; cursor.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`; }
   }
   prevY = y;
   requestAnimationFrame(frame);
