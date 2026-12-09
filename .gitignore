@@ -1,0 +1,6 @@
+# chỉ đưa lên GitHub trang demo chính và ảnh của nó
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/assets/

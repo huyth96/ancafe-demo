@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ancafe Accessories | Trang sức thiết kế phong cách Hàn Quốc</title>
+<meta name="description" content="Ancafe Accessories: nhẫn, hoa tai, dây chuyền, lắc tay thiết kế thanh lịch, phong cách Hàn Quốc. Nhận chế tác nhẫn cưới, nhẫn đính hôn theo size tay riêng.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.hstatic.net">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100;200;300&family=Be+Vietnam+Pro:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero-model.webp" fetchpriority="high">
+<style>
+:root{
+  --paper:#fff; --ink:#141414; --pink:#f6d1d5; --pink-d:#ee9aaa; --gray:#efedea; --mute:#77737a;
+  --line:rgba(20,20,20,.14); --line-w:rgba(255,255,255,.75);
+  --disp:"Josefin Sans","Be Vietnam Pro",system-ui,sans-serif;
+  --text:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.19,.8,.16,1); --io:cubic-bezier(.76,0,.24,1);
+  --m:clamp(10px,1.4vw,22px); --pad:clamp(16px,2.3vw,36px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 15px/1.65 var(--text);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,p,dl,dd{margin:0}
+em{font-style:normal}
+::selection{background:var(--pink);color:var(--ink)}
+
+/* ---------- shared ---------- */
+.disp{font-family:var(--disp);font-weight:200;letter-spacing:-.008em;line-height:1.14}
+.h2{font-size:clamp(40px,5.7vw,98px)}
+.tag{font-size:12.5px;font-weight:400;letter-spacing:.02em;white-space:nowrap}
+.line{display:block;overflow:hidden;padding:.3em .06em .12em;margin:-.3em -.06em -.12em}
+.line>span{display:block;transform:translateY(125%);transition:transform 1.15s var(--ease);transition-delay:var(--d,0ms)}
+.split.in .line>span{transform:none}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform 1.05s var(--ease);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+.ph{position:relative;overflow:hidden;background:var(--gray)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.clip{background:none}
+.clip img{clip-path:inset(100% 0 0 0);transform:scale(1.25);transition:clip-path 1.3s var(--io),transform 1.9s var(--ease);transition-delay:var(--d,0ms)}
+.clip.in img{clip-path:inset(0);transform:none}
+.ph.deep img{top:-12%;height:124%;will-change:transform;transition:clip-path 1.3s var(--io)}
+
+/* ô mũi tên vuông + nút chữ nhật */
+.sq{position:relative;flex:none;width:58px;height:58px;background:var(--ink);color:#fff;display:grid;place-items:center;overflow:hidden;transition:background .45s var(--ease),color .45s}
+.sq svg{width:16px;height:16px;grid-area:1/1;stroke-width:1.2;transition:transform .55s var(--ease)}
+.sq svg+svg{transform:translate(-40px,40px)}
+a:hover>.sq,.sq:hover,.hov:hover .sq{background:var(--pink);color:var(--ink)}
+a:hover>.sq svg:first-child,.hov:hover .sq svg:first-child{transform:translate(40px,-40px)}
+a:hover>.sq svg+svg,.hov:hover .sq svg+svg{transform:none}
+.cta{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;height:58px;padding:0 22px;background:var(--ink);color:#fff;font-weight:400;font-size:14.5px;overflow:hidden;isolation:isolate;transition:color .45s var(--ease)}
+.cta::before{content:"";position:absolute;inset:0;background:var(--pink);transform:translateY(101%);transition:transform .6s var(--ease);z-index:-1}
+.cta:hover{color:var(--ink)}
+.cta:hover::before{transform:none}
+.cta svg{flex:none;width:15px;height:15px;stroke-width:1.2;transition:transform .5s var(--ease)}
+.cta:hover svg{transform:translate(4px,-4px)}
+.cta.w{background:#fff;color:var(--ink)}
+.cta.w::before{background:var(--ink)}
+.cta.w:hover{color:#fff}
+.cta.ln{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.cta.ln::before{background:var(--ink)}
+.cta.ln:hover{color:#fff}
+
+/* ---------- loader: 5 cột trượt lên ---------- */
+.loader{position:fixed;inset:0;z-index:300;display:grid;grid-template-columns:repeat(5,1fr);pointer-events:none}
+.loader i{background:var(--pink);box-shadow:inset -1px 0 0 var(--line-w);transition:transform 1s var(--io);transition-delay:calc(var(--i)*70ms)}
+.loader b{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink);font:100 clamp(40px,6vw,88px)/1 var(--disp);transition:opacity .35s}
+.loader b span{animation:lf 1s var(--ease) both}
+@keyframes lf{from{opacity:0;transform:translateY(24px)}}
+body.ready .loader i{transform:translateY(-101%)}
+body.ready .loader b{opacity:0}
+
+/* ---------- header ---------- */
+.hdr{position:fixed;inset:var(--m) var(--m) auto var(--m);z-index:100;transition:transform .7s var(--ease)}
+.hdr.hide{transform:translateY(calc(-100% - var(--m) - 2px))}
+.bar{position:relative;display:flex;justify-content:space-between;align-items:center;height:58px;padding:0 var(--pad);font-size:14px;font-weight:400;transition:background .45s,box-shadow .45s}
+.hdr.scrolled .bar{background:rgba(255,255,255,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px var(--line)}
+.nav{display:flex;gap:clamp(14px,1.7vw,26px);align-items:center}
+.nav a{position:relative;padding:6px 0}
+.nav a:not(.cur)::after{content:"";position:absolute;left:0;bottom:2px;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav .cur::before{content:"[ "}.nav .cur::after{content:" ]"}
+.cart-n{display:inline-grid;place-items:center;min-width:20px;height:20px;background:var(--ink);color:#fff;font-size:11px;font-weight:500;margin-left:7px;padding:0 5px;vertical-align:1px;transition:transform .4s var(--ease),background .4s,color .4s}
+.cart-n.pop{transform:scale(1.45);background:var(--pink);color:var(--ink)}
+.bar-logo{position:absolute;left:50%;top:50%;width:112px;transform:translate(-50%,-50%);opacity:0;transition:opacity .45s;pointer-events:none}
+.hdr.scrolled .bar-logo{opacity:1;pointer-events:auto}
+.logo{position:relative;display:block;aspect-ratio:2.72;overflow:hidden}
+.logo img{position:absolute;max-width:none;width:139%;left:-19.5%;top:-129%;filter:url(#logoInk)}
+.burger{display:none;width:26px;height:14px;position:relative}
+.burger i{position:absolute;left:0;width:100%;height:1px;background:currentColor;transition:transform .5s var(--ease),top .5s var(--ease)}
+.burger i:first-child{top:2px}.burger i:last-child{top:11px}
+body.menu-open .burger i:first-child{top:7px;transform:rotate(45deg)}
+body.menu-open .burger i:last-child{top:7px;transform:rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:90;background:var(--pink);color:var(--ink);padding:110px var(--pad) 34px;display:flex;flex-direction:column;justify-content:space-between;clip-path:inset(0 0 100% 0);transition:clip-path .9s var(--io);visibility:hidden}
+body.menu-open .menu{clip-path:inset(0);visibility:visible}
+.menu nav a{display:block;font:200 clamp(40px,11.5vw,68px)/1.2 var(--disp);opacity:0;transform:translateY(34px);transition:opacity .7s var(--ease),transform .8s var(--ease)}
+body.menu-open .menu nav a{opacity:1;transform:none;transition-delay:calc(.25s + var(--i)*55ms)}
+.menu-foot{display:flex;flex-wrap:wrap;gap:8px 24px;font-weight:400}
+body.menu-open .hdr .bar{background:none;box-shadow:none;backdrop-filter:none}
+body.menu-open .bar-logo{opacity:0!important}
+
+/* ---------- hero ---------- */
+.hero{padding:var(--m)}
+.hero-in{position:relative;height:calc(100svh - var(--m)*2);min-height:600px;overflow:hidden;--wt:98px}
+.wm{position:absolute;left:var(--pad);right:var(--pad);top:var(--wt);display:flex;justify-content:space-between;font:100 100px/.8 var(--disp);letter-spacing:.005em;white-space:nowrap;z-index:1;will-change:transform}
+.wm .w{display:flex;overflow:hidden;padding:.2em .05em .08em;margin:-.2em -.05em -.08em;will-change:transform}
+.wm i{font-style:normal;display:block;transform:translateY(125%);transition:transform 1.3s var(--ease);transition-delay:calc(.25s + var(--i)*70ms)}
+body.ready .wm i{transform:none}
+.hero-panel{position:absolute;left:0;right:0;bottom:0;top:calc(var(--wt) + var(--fs,280px)*.71);background:var(--pink);overflow:hidden;transform-origin:bottom;transform:scaleY(0);transition:transform 1.3s var(--io) .15s}
+body.ready .hero-panel{transform:none}
+.hero-panel::before,.hero-panel::after{content:"";position:absolute;width:46vw;aspect-ratio:1;border-radius:50%;border:1px solid var(--line-w);top:-18vw}
+.hero-panel::before{left:-22vw}.hero-panel::after{right:-20vw;top:-6vw}
+.hero-lede{position:absolute;left:var(--pad);top:calc(var(--wt) + var(--fs,280px)*.71 + 30px);max-width:270px;font-size:15.5px;line-height:1.55;z-index:2}
+.hero-tag{position:absolute;right:var(--pad);top:calc(var(--wt) + var(--fs,280px)*.71 + 30px);z-index:2}
+.hf{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform 1s var(--ease);transition-delay:var(--d,1s)}
+body.ready .hf{opacity:1;transform:none}
+.model{position:absolute;left:50%;bottom:0;height:95%;aspect-ratio:1300/1843;margin-left:calc(var(--mw,560px)*-.655);z-index:3}
+.model-img{position:absolute;inset:0;clip-path:inset(100% 0 0 0);transition:clip-path 1.5s var(--io) .35s}
+body.ready .model-img{clip-path:inset(-20% -20% 0 -20%)}
+.model-img img{width:100%;height:100%;transform:translateY(7%) scale(1.06);transform-origin:50% 100%;transition:transform 2s var(--ease) .35s;will-change:transform}
+body.ready .model-img img{transform:translateY(var(--my,0px)) scale(var(--ms,1))}
+body.settled .model-img img{transition:none}
+.model-side{position:absolute;left:88%;top:40%;width:clamp(200px,17.2vw,256px);display:grid;gap:10px;z-index:2;will-change:transform}
+.tile{background:#fff;position:relative}
+.tile h3{font:400 16px/1.3 var(--text)}
+.tile small{display:block;font-size:11.5px;color:var(--mute);margin-top:3px}
+.p-tile{display:block;padding:16px 16px 0}
+.p-tile .ph{aspect-ratio:5/4;margin:12px -16px 0;background:#f4f2ef}
+.p-tile .ph img{transition:transform 1.4s var(--ease)}
+.p-tile:hover .ph img{transform:scale(1.06)}
+.p-foot{display:flex;justify-content:space-between;align-items:flex-end;margin:0 -16px 0 0}
+.p-foot span{font-size:11px;color:var(--mute);padding:10px 0}
+.p-foot b{display:block;font:500 15.5px/1.3 var(--text);color:var(--ink)}
+.c-tile{position:absolute;left:var(--pad);bottom:var(--pad);width:clamp(214px,20vw,292px);z-index:4}
+.c-tile .ph{aspect-ratio:1/1.02;background:#f4f2ef}
+.c-tile .ph a{position:absolute;inset:0;opacity:0;transition:opacity .7s var(--ease)}
+.c-tile .ph a img{transform:scale(1.12);transition:transform 1.6s var(--ease)}
+.c-tile .ph a.on{opacity:1;z-index:1}
+.c-tile .ph a.on img{transform:none}
+.c-head{position:absolute;left:0;top:0;z-index:2;background:#fff;padding:12px 16px 13px}
+.c-ctl{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;color:#fff}
+.c-ctl::before{content:"";position:absolute;inset:-34px 0 0;background:linear-gradient(transparent,rgba(0,0,0,.4));z-index:-1}
+.dots{display:flex;gap:7px}
+.dots i{width:6px;height:6px;background:rgba(255,255,255,.5);transform:rotate(45deg);transition:background .4s,transform .4s}
+.dots i.on{background:#fff;transform:rotate(45deg) scale(1.35)}
+.c-ctl button{width:30px;height:30px;display:inline-grid;place-items:center}
+.c-ctl svg{width:15px;height:15px;stroke-width:1.2}
+.m-wrap{position:absolute;left:calc(var(--pad) + clamp(214px,20vw,292px) + 10px);bottom:var(--pad);width:clamp(210px,18.5vw,272px);z-index:4}
+.m-tile{display:flex;align-items:stretch}
+.m-tile div{flex:1;padding:14px 14px 14px 16px;min-width:0}
+.m-tile .ph{flex:none;width:42%;background:#f4f2ef}
+.m-tile b{display:block;margin-top:14px;font-weight:500;font-size:14px}
+.scroll-cue{position:absolute;right:var(--pad);bottom:var(--pad);z-index:2;display:flex;align-items:center;gap:10px}
+.scroll-cue i{width:1px;height:40px;background:rgba(20,20,20,.2);position:relative;overflow:hidden}
+.scroll-cue i::after{content:"";position:absolute;inset:0;background:var(--ink);animation:cue 2.1s var(--ease) infinite}
+@keyframes cue{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+
+/* ---------- ticker ---------- */
+.ticker{padding:20px 0 12px;overflow:hidden;margin:0 var(--m);border-bottom:1px solid var(--line)}
+.ticker-run{display:flex;width:max-content;will-change:transform}
+.ticker-run span{font:200 clamp(26px,3.3vw,52px)/1.25 var(--disp);white-space:nowrap;padding-right:.6em}
+.ticker-run span::after{content:"";display:inline-block;width:.26em;height:.26em;background:var(--pink-d);transform:rotate(45deg);margin-left:.6em;vertical-align:.3em}
+
+/* ---------- statement ---------- */
+.statement{padding:clamp(100px,14vw,220px) calc(var(--m) + var(--pad)) clamp(90px,12vw,190px);display:grid;grid-template-columns:1fr 3fr;gap:30px;max-width:1560px;margin:0 auto}
+.st-text{font-family:var(--disp);font-weight:200;font-size:clamp(30px,4.7vw,76px);line-height:1.22;letter-spacing:-.008em}
+.st-text span{opacity:.13;transition:opacity .2s linear}
+.st-text .hl{background:var(--pink);padding:.06em .16em 0;margin:0 -.16em}
+
+/* ---------- collections: cuộn ngang ---------- */
+.cats{position:relative;background:var(--gray);color:var(--ink);margin:0 var(--m)}
+.cats-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.cats-bg{position:absolute;left:0;bottom:-.2em;font:100 30vw/1 var(--disp);white-space:nowrap;color:#fff;pointer-events:none;will-change:transform}
+.cats-track{position:relative;display:flex;align-items:center;gap:clamp(14px,1.6vw,26px);padding:0 var(--pad);width:max-content;will-change:transform}
+.cats-intro{width:min(36vw,520px);padding-right:3vw;flex:none}
+.cats-intro .tag{display:block;margin-bottom:24px}
+.cats-intro p{margin-top:26px;color:#5f5c62;max-width:340px}
+.cat{flex:none;display:block;position:relative}
+.cat .ph{height:min(60vh,600px);aspect-ratio:3/4;background:#e4e1dd}
+.cat .ph img{left:-7%;width:114%;max-width:none;transition:scale 1.5s var(--ease)}
+.cat:hover .ph img{scale:1.06}
+.cat-label{position:absolute;left:0;top:0;z-index:2;background:#fff;color:var(--ink);padding:12px 16px 13px}
+.cat-label b{display:block;font:400 17px/1.25 var(--text)}
+.cat-label small{font-size:11.5px;color:var(--mute)}
+.cat .sq{position:absolute;right:0;bottom:0;z-index:2}
+.cat-n{position:absolute;left:16px;bottom:0;z-index:2;font:100 clamp(56px,6vw,100px)/1 var(--disp);color:#fff;text-shadow:0 2px 22px rgba(0,0,0,.22)}
+.cats-end{flex:none;width:min(30vw,380px);display:grid;gap:10px;align-content:center}
+.cats-bar{position:absolute;left:var(--pad);right:var(--pad);bottom:30px;height:1px;background:rgba(20,20,20,.16)}
+.cats-bar i{display:block;height:3px;margin-top:-1px;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+
+/* ---------- shop ---------- */
+.shop{padding:clamp(90px,10vw,160px) var(--m) clamp(70px,8vw,120px)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap;padding:0 var(--pad);margin-bottom:clamp(30px,3.6vw,54px)}
+.sec-head .tag{display:block;margin-bottom:18px}
+.tabs{display:flex;gap:4px 22px;flex-wrap:wrap;font-weight:400;font-size:15.5px}
+.tab{padding:6px 0;color:var(--mute);transition:color .35s}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--ink)}
+.tab.on::before{content:"[ "}.tab.on::after{content:" ]"}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);transition:opacity .35s}
+.grid.out{opacity:0}
+.grid .card{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 14px 0}
+.grid .card:nth-child(4n+1){border-left:1px solid var(--line)}
+.card-top{position:relative;overflow:hidden}
+.card-media{display:block;aspect-ratio:4/5}
+.card-media img{transition:transform 1.5s var(--ease),opacity .6s}
+.card-media .b{opacity:0}
+.card:hover .card-media img{transform:scale(1.05)}
+.card:hover .card-media .b.ld{opacity:1}
+.quick{position:absolute;right:0;bottom:0;z-index:2;height:48px;min-width:48px;padding:0 16px;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:400;transition:background .4s var(--ease),color .4s}
+.quick:hover{background:var(--ink);color:#fff}
+.quick span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .6s var(--ease),margin .6s var(--ease)}
+.card:hover .quick span{max-width:120px;margin-right:10px}
+.quick::after{content:"+";font-size:21px;font-weight:200;line-height:1;margin-top:-2px}
+.card-info{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 2px 16px}
+.card-info h3{font:400 14.5px/1.4 var(--text)}
+.card-info p{font-size:13px;color:var(--mute);white-space:nowrap}
+.shop-more{display:flex;justify-content:center;margin-top:clamp(34px,4vw,60px);padding:0 var(--pad)}
+.shop-more .cta{min-width:min(420px,100%)}
+
+/* ---------- bespoke: mảng hồng phẳng ---------- */
+.bespoke{position:relative;background:var(--pink);color:var(--ink);margin:0 var(--m);background-image:linear-gradient(90deg,var(--line-w) 1px,transparent 1px);background-size:25% 100%}
+.bs-grid{display:grid;grid-template-columns:58fr 42fr}
+.bs-stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.bs-stage .tag{position:absolute;left:var(--pad);top:calc(var(--m) + 72px)}
+.bs-giant{position:absolute;left:var(--pad);right:0;top:16%;font:100 12.6vw/.98 var(--disp);white-space:nowrap;will-change:transform}
+.bs-giant span{display:block}
+.bs-giant span+span{padding-left:1.35em}
+.bs-hand{position:absolute;left:-1px;bottom:-4%;transform-origin:0 75%;height:min(52%,42vw);max-width:none;will-change:transform;filter:drop-shadow(0 30px 36px rgba(150,60,80,.22))}
+.bs-count{position:absolute;right:var(--pad);bottom:var(--pad);font:200 clamp(26px,2.8vw,42px)/1 var(--disp)}
+.bs-steps{padding:16vh var(--pad) 16vh 0}
+.bs-step{min-height:66vh;display:flex;align-items:center}
+.bs-step .tile{padding:clamp(24px,2.6vw,40px);width:100%;transition:opacity .6s var(--ease),transform .9s var(--ease)}
+.bs-step:not(.on) .tile{opacity:.45;transform:scale(.965)}
+.bs-step .tile.k{background:var(--ink);color:#fff}
+.bs-step .n{font:100 clamp(40px,4.2vw,66px)/1 var(--disp);margin-bottom:clamp(36px,5.4vw,80px)}
+.bs-step h3{font:300 clamp(25px,2.3vw,35px)/1.22 var(--disp);margin-bottom:12px}
+.bs-step p:not(.n){color:var(--mute);font-size:15px}
+.bs-step .k p:not(.n){color:rgba(255,255,255,.7)}
+.bs-cta{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:10px;margin-top:26px}
+.cta{white-space:nowrap}
+
+/* ---------- gold rail ---------- */
+.gold{padding:clamp(90px,10vw,160px) 0 clamp(70px,8vw,120px)}
+.gold .sec-head{padding:0 calc(var(--m) + var(--pad))}
+.arrows{display:flex;gap:8px}
+.arrows .sq{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.arrows .sq:hover{background:var(--ink);color:#fff}
+.rail{display:flex;overflow-x:auto;padding:0 var(--m);scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch;border-block:1px solid var(--line)}
+.rail::-webkit-scrollbar{display:none}
+.rail.drag{cursor:grabbing}
+.rail .card{flex:none;width:clamp(240px,23.6vw,350px);padding:14px 14px 0;border-right:1px solid var(--line)}
+.rail .card:first-child{border-left:1px solid var(--line)}
+.rail img{-webkit-user-drag:none;user-select:none}
+.rail-bar{margin:28px calc(var(--m) + var(--pad)) 0;height:1px;background:var(--line)}
+.rail-bar i{display:block;height:3px;margin-top:-1px;width:100%;background:var(--ink);transform-origin:left;transform:scaleX(.2)}
+
+/* ---------- story ---------- */
+.story{background:var(--gray);margin:0 var(--m);padding:clamp(70px,8vw,130px) var(--pad);display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(30px,6vw,110px);align-items:end}
+.story .tag{display:block;margin-bottom:26px}
+.story-q{font-size:clamp(38px,6vw,104px)}
+.story-q em{background:var(--pink);padding:.08em .14em 0;margin:0 -.14em}
+.story-body{margin-top:clamp(30px,4vw,60px);display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:760px;font-size:15px;color:#55525a}
+.story-art{position:relative}
+.story-art .main{aspect-ratio:4/5}
+.story-art .side{position:absolute;left:-24%;bottom:8%;width:46%;z-index:2}
+.story-art .side .ph{aspect-ratio:1}
+.story .cta{margin-top:34px;max-width:320px}
+
+/* ---------- lookbook ---------- */
+.look{padding:clamp(90px,10vw,160px) calc(var(--m) + var(--pad)) clamp(60px,7vw,110px);overflow:clip}
+.look .sec-head{padding:0;margin-bottom:clamp(40px,6vw,90px)}
+.look-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1vw,16px)}
+.look-col{display:grid;gap:clamp(8px,1vw,16px);align-content:start;will-change:transform}
+.look-col:nth-child(even){margin-top:9vw}
+.look-col .ph{aspect-ratio:3/4}
+.look-col a{display:block;position:relative}
+.look-col .ph img{transition:clip-path 1.3s var(--io),transform 1.5s var(--ease);transition-delay:var(--d,0ms)}
+.look-col a:hover img{transform:scale(1.05)}
+
+/* ---------- service + visit ---------- */
+.service{margin:0 var(--m);display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-right:0}
+.service div{padding:26px 22px 30px;border-right:1px solid var(--line)}
+.service .n{font-size:12.5px;font-weight:400;margin-bottom:clamp(36px,5vw,76px)}
+.service h3{font:300 clamp(23px,2vw,30px)/1.2 var(--disp);margin-bottom:8px}
+.service p:not(.n){font-size:14px;color:var(--mute)}
+.visit{margin:var(--m) var(--m) 0;display:grid;grid-template-columns:1fr 1fr;background:var(--pink);color:var(--ink)}
+.visit .ph{min-height:min(74vh,640px);background:#ecc3c8}
+.visit-copy{padding:clamp(30px,4.4vw,70px);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.visit dl{display:grid;gap:18px;margin-top:34px}
+.visit dt{font-size:12px;color:#7a5a60;margin-bottom:2px}
+.visit dd{font-size:18px;font-weight:400;line-height:1.4}
+.visit .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* ---------- footer ---------- */
+.ftr{margin:var(--m);background:var(--ink);color:#fff;padding:clamp(40px,5vw,80px) var(--pad) 24px;overflow:hidden}
+.ftr-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:34px}
+.ftr-top>div>p{color:rgba(255,255,255,.62);max-width:310px;font-size:14px}
+.ftr h4{margin:0 0 16px;font-size:12.5px;font-weight:400;color:rgba(255,255,255,.5)}
+.ftr ul{margin:0;padding:0}
+.ftr li{list-style:none;margin-bottom:7px}
+.ftr li a{font-size:14.5px;transition:color .3s}
+.ftr li a:hover{color:var(--pink)}
+.fw{margin:clamp(50px,7vw,110px) 0 0;display:flex;justify-content:space-between;font:100 100px/.8 var(--disp);letter-spacing:.005em;white-space:nowrap}
+.fw .w{display:flex;overflow:hidden;padding:.2em .05em .08em;margin:-.2em -.05em -.08em}
+.fw i{font-style:normal;display:block;transform:translateY(125%);transition:transform 1.25s var(--ease);transition-delay:calc(var(--i)*65ms)}
+.fw.in i{transform:none}
+.ftr-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16);font-size:12px;color:rgba(255,255,255,.5)}
+
+/* ---------- cursor + toast ---------- */
+.cursor{position:fixed;left:0;top:0;z-index:150;pointer-events:none;will-change:transform}
+.cursor b{position:absolute;left:-40px;top:-40px;width:80px;height:80px;background:var(--pink);color:var(--ink);display:grid;place-items:center;font-size:12.5px;font-weight:400;transform:scale(0) rotate(-12deg);transition:transform .5s var(--ease)}
+.cursor.on b{transform:none}
+.toast{position:fixed;left:50%;bottom:26px;z-index:160;transform:translate(-50%,calc(100% + 60px));background:var(--ink);color:#fff;padding:16px 24px;font-size:14px;font-weight:400;max-width:calc(100vw - 32px);transition:transform .7s var(--ease)}
+.toast.on{transform:translate(-50%,0)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .nav.l a:not(.cur),.nav.r a.hide-m{display:none}
+  .burger{display:block}
+  .m-wrap{display:none}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .grid .card:nth-child(4n+1){border-left:0}.grid .card:nth-child(3n+1){border-left:1px solid var(--line)}
+  .ftr-top{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .hero-in{height:auto;min-height:0;display:flex;flex-direction:column;--wt:70px}
+  .wm{position:relative;top:auto;left:auto;right:auto;margin:var(--wt) var(--pad) 0}
+  .hero-panel::before,.hero-panel::after{width:90vw;top:-30vw}
+  .hero-lede{position:relative;left:auto;top:auto;margin:calc(var(--fs,80px)*.12 + 22px) var(--pad) 0;max-width:none}
+  .hero-tag{position:relative;right:auto;top:auto;margin:14px var(--pad) 0}
+  .model{position:relative;left:auto;bottom:auto;height:auto;width:100%;margin:-2% 0 0}
+  .model-side{left:auto;right:10px;top:auto;bottom:12px;width:calc(50% - 15px)}
+  .model-side .p-tile .ph{aspect-ratio:5/3.6}
+  .c-tile{left:10px;bottom:12px;width:calc(50% - 15px)}
+  .c-tile .ph{aspect-ratio:1/1.22}
+  .scroll-cue{display:none}
+  .statement{grid-template-columns:1fr}
+  .cats{padding:70px 0 60px}
+  .cats-pin{position:static;height:auto;overflow:visible;display:block}
+  .cats-bg{display:none}
+  .cats-track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;align-items:flex-start;scrollbar-width:none;padding-bottom:4px}
+  .cats-track::-webkit-scrollbar{display:none}
+  .cats-intro{width:78vw;scroll-snap-align:center}
+  .cat{scroll-snap-align:center}
+  .cat .ph{height:auto;width:72vw}
+  .cats-end{width:74vw;align-self:center}
+  .cats-bar{display:none}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .grid .card:nth-child(3n+1){border-left:0}.grid .card:nth-child(2n+1){border-left:1px solid var(--line)}
+  .grid .card,.rail .card{padding:8px 8px 0}
+  .bespoke{background-size:50% 100%}
+  .bs-grid{grid-template-columns:1fr}
+  .bs-stage{position:relative;height:92vw;min-height:420px}
+  .bs-stage .tag{top:26px}
+  .bs-giant{font-size:20vw;top:17%}
+  .bs-giant span+span{padding-left:.9em}
+  .bs-hand{height:50%}
+  .bs-count{display:none}
+  .bs-steps{padding:10px var(--pad) 40px}
+  .bs-step{min-height:0;padding:5px 0}
+  .bs-step:not(.on) .tile{opacity:1;transform:none}
+  .bs-step .n{margin-bottom:34px}
+  .story{grid-template-columns:1fr}
+  .story-art{margin-left:20%}
+  .look-cols{grid-template-columns:repeat(2,1fr)}
+  .look-col:nth-child(n+3){display:none}
+  .service{grid-template-columns:1fr 1fr;border-bottom:0}
+  .service div{border-bottom:1px solid var(--line)}
+  .visit{grid-template-columns:1fr}
+  .visit .ph{min-height:0;aspect-ratio:4/3}
+}
+@media (max-width:600px){
+  body{font-size:14.5px}
+  .bar{height:52px}
+  .bar-logo{display:none}
+  .card-info{flex-direction:column;gap:0;padding:10px 2px 12px}
+  .card-info h3{font-size:13px}
+  .story-body{grid-template-columns:1fr}
+  .service{grid-template-columns:1fr}
+  .ftr-top{grid-template-columns:1fr 1fr;gap:30px 18px}
+  .ftr-top>div:first-child{grid-column:1/-1}
+  .arrows{display:none}
+  .bs-cta,.visit .row{grid-template-columns:1fr}
+  .model-side .cta{display:none}
+}
+@media (hover:none){
+  .cursor{display:none}
+  .quick{padding:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0ms!important}
+  .rv,.hf{opacity:1;transform:none}.line>span,.wm i,.fw i{transform:none}.clip img,.model-img{clip-path:none}
+  .st-text span{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="logoInk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .078  0 0 0 0 .078  0 0 0 0 .078  -.45 -.45 -.45 0 1.35"/></filter>
+  <symbol id="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+  <symbol id="al" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="an" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></symbol>
+</defs></svg>
+
+<div class="loader" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><b><span>An cafe</span></b></div>
+
+<header class="hdr" id="hdr">
+  <div class="bar">
+    <nav class="nav l" aria-label="Chính">
+      <a class="cur" href="#top">Trang chủ</a>
+      <a href="#cats">Bộ sưu tập</a>
+      <a href="#shop">Sản phẩm</a>
+      <a href="#bespoke">Nhẫn cưới</a>
+      <a href="#story">Câu chuyện</a>
+    </nav>
+    <a class="bar-logo" href="#top" aria-label="Ancafe Accessories"><span class="logo"><img src="https://theme.hstatic.net/200000490195/1000842369/14/logo.png?v=156" alt="Ancafe Accessories"></span></a>
+    <nav class="nav r" aria-label="Tiện ích">
+      <a class="hide-m" href="#visit">Cửa hàng</a>
+      <a class="hide-m" href="https://ancafeshop.com/search" target="_blank" rel="noopener">Tìm kiếm</a>
+      <a href="https://ancafeshop.com/cart" target="_blank" rel="noopener">Giỏ hàng<span class="cart-n" id="cartN">0</span></a>
+      <button class="burger" id="burger" aria-label="Mở menu"><i></i><i></i></button>
+    </nav>
+  </div>
+</header>
+
+<div class="menu" id="menu">
+  <nav>
+    <a style="--i:0" href="#cats">Bộ sưu tập</a>
+    <a style="--i:1" href="#shop">Sản phẩm</a>
+    <a style="--i:2" href="#bespoke">Nhẫn cưới</a>
+    <a style="--i:3" href="#gold">Trang sức vàng</a>
+    <a style="--i:4" href="#story">Câu chuyện</a>
+    <a style="--i:5" href="#visit">Cửa hàng</a>
+  </nav>
+  <div class="menu-foot"><a href="tel:0822973327">0822 973 327</a><a href="https://zalo.me/0822973327" target="_blank" rel="noopener">Zalo</a><a href="https://www.instagram.com/ancafe.accessories/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/Ancafe.accessories" target="_blank" rel="noopener">Facebook</a></div>
+</div>
+
+<main>
+<section class="hero" id="top">
+  <div class="hero-in" id="heroIn">
+    <div class="hero-panel"></div>
+    <h1 class="wm" id="wm" aria-label="An cafe Accessories">
+      <span class="w" id="wmA"><i style="--i:0">A</i><i style="--i:1">n</i></span>
+      <span class="w it" id="wmB"><i style="--i:2">c</i><i style="--i:3">a</i><i style="--i:4">f</i><i style="--i:5">e</i></span>
+    </h1>
+    <p class="hero-lede hf" style="--d:1.1s">Trang sức thiết kế và phụ kiện phong cách Hàn Quốc. Thanh lịch, chỉn chu từng chi tiết, dành cho riêng bạn.</p>
+    <span class="hero-tag tag hf" style="--d:1.2s">[ 안카페 accessories ]</span>
+
+    <div class="model" id="model">
+      <div class="model-img"><img id="modelImg" src="assets/hero-model.webp" alt="Người mẫu đeo hoa tai vàng" fetchpriority="high"></div>
+      <div class="model-side" id="heroSide"></div>
+    </div>
+
+    <div class="c-tile tile hf" id="cTile" style="--d:1.25s">
+      <div class="c-head"><h3>Bộ sưu tập</h3><small id="cName">( Nhẫn )</small></div>
+      <div class="ph" id="cPh"></div>
+      <div class="c-ctl"><span class="dots" id="cDots"></span><span><button id="cPrev" aria-label="Trước"><svg><use href="#al"/></svg></button><button id="cNext" aria-label="Sau"><svg><use href="#an"/></svg></button></span></div>
+    </div>
+    <div class="m-wrap hf" id="mTileWrap" style="--d:1.35s"></div>
+    <div class="scroll-cue tag hf" style="--d:1.5s"><span>( Cuộn xuống )</span><i></i></div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-run" id="ticker"></div></div>
+
+<section class="statement" id="statement">
+  <p class="tag rv">[ Less is more ]</p>
+  <p class="st-text" id="stText">Một món trang sức là để yêu chiều bản thân. Không cần đắt tiền, |chỉ cần hợp với mình là đủ tuyệt.|</p>
+</section>
+
+<section class="cats" id="cats">
+  <div class="cats-pin">
+    <div class="cats-bg" id="catsBg" aria-hidden="true">Collection</div>
+    <div class="cats-track" id="catsTrack">
+      <div class="cats-intro">
+        <span class="tag rv">[ Bộ sưu tập ]</span>
+        <h2 class="disp h2 split"><span class="line"><span>Chọn theo</span></span><span class="line" style="--d:.08s"><span>món bạn</span></span><span class="line" style="--d:.16s"><span>thích</span></span></h2>
+        <p class="rv" style="--d:.25s">Từ chiếc nhẫn mảnh đeo hằng ngày đến đôi nhẫn cưới chế tác riêng, mỗi dòng đều giữ một tinh thần: ít nhưng mà chất.</p>
+      </div>
+    </div>
+    <div class="cats-bar"><i id="catsBar"></i></div>
+  </div>
+</section>
+
+<section class="shop" id="shop">
+  <div class="sec-head">
+    <div>
+      <span class="tag rv">[ Sản phẩm nổi bật ]</span>
+      <h2 class="disp h2 split"><span class="line"><span>Mảnh, xinh, dễ phối</span></span></h2>
+    </div>
+    <div class="tabs rv" id="tabs" role="tablist"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="shop-more rv"><a class="cta" id="shopMore" href="#" target="_blank" rel="noopener">Xem tất cả</a></div>
+</section>
+
+<section class="bespoke" id="bespoke">
+  <div class="bs-grid">
+    <div class="bs-stage" id="bsStage">
+      <span class="tag">[ Nhẫn cưới · Nhẫn đính hôn · Nhẫn đôi ]</span>
+      <h2 class="bs-giant" id="bsGiant"><span>Chế tác</span><span>riêng</span></h2>
+      <img class="bs-hand" id="bsHand" src="assets/ring-hand.webp" alt="Nhẫn viên chủ Ancafe cầm trên tay" loading="lazy">
+      <span class="bs-count" id="bsCount">[ 01 / 03 ]</span>
+    </div>
+    <div class="bs-steps" id="bsSteps">
+      <div class="bs-step on"><div class="tile">
+        <p class="n">[ 01 ]</p>
+        <h3>Chọn mẫu, hoặc gửi ý tưởng của bạn</h3>
+        <p>Bắt đầu từ các mẫu nhẫn cưới, nhẫn đôi và nhẫn viên chủ có sẵn, hoặc mang đến Ancafe ý tưởng của riêng hai bạn. Mọi thiết kế đều có thể tùy chỉnh kích thước và màu sắc.</p>
+      </div></div>
+      <div class="bs-step"><div class="tile k">
+        <p class="n">[ 02 ]</p>
+        <h3>Chọn chất liệu và viên chủ</h3>
+        <p>Bạc xi bạch kim hoặc vàng 10K, 14K, 18K, với ba màu vàng vàng, vàng hồng, vàng trắng. Viên chủ có thể là moissanite, kim cương nuôi cấy hoặc kim cương thiên nhiên.</p>
+      </div></div>
+      <div class="bs-step"><div class="tile">
+        <p class="n">[ 03 ]</p>
+        <h3>Chế tác theo đúng size tay</h3>
+        <p>Nhẫn được gia công theo size tay của bạn. Ancafe tư vấn và báo giá riêng cho từng lựa chọn chất liệu, để phù hợp cả phong cách lẫn ngân sách.</p>
+        <div class="bs-cta">
+          <a class="cta" href="https://zalo.me/0822973327" target="_blank" rel="noopener">Nhắn Zalo tư vấn <svg><use href="#ar"/></svg></a>
+          <a class="cta ln" href="https://ancafeshop.com/collections/nhan-cuoi-nhan-doi" target="_blank" rel="noopener">Xem mẫu nhẫn cưới <svg><use href="#ar"/></svg></a>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="gold" id="gold">
+  <div class="sec-head">
+    <div>
+      <span class="tag rv">[ Trang sức vàng ]</span>
+      <h2 class="disp h2 split"><span class="line"><span>Vàng 14K, giữ được lâu</span></span></h2>
+    </div>
+    <div class="arrows rv">
+      <button class="sq" id="railPrev" aria-label="Trước"><svg><use href="#al"/></svg></button>
+      <button class="sq" id="railNext" aria-label="Sau"><svg><use href="#an"/></svg></button>
+    </div>
+  </div>
+  <div class="rail" id="rail"></div>
+  <div class="rail-bar"><i id="railBar"></i></div>
+</section>
+
+<section class="story" id="story">
+  <div>
+    <span class="tag rv">[ Về Ancafe Accessories ]</span>
+    <h2 class="disp story-q split"><span class="line"><span>Đẹp thôi</span></span><span class="line" style="--d:.08s"><span>chưa đủ,</span></span><span class="line" style="--d:.16s"><span>còn cần đẹp</span></span><span class="line" style="--d:.24s"><span><em>không áp lực.</em></span></span></h2>
+    <div class="story-body rv" style="--d:.2s">
+      <p>Mọi người có xu hướng coi việc dùng đồ trang sức hoặc mặc đẹp là để người khác ngắm. Nhưng Ancafe Accessories coi việc một người con gái mua một món trang sức là để yêu chiều bản thân.</p>
+      <p>Vì vậy, chúng mình lựa chọn những món đồ thiết kế tinh xảo, thanh nhã, theo đuổi tinh thần “less is more”: ít nhưng mà chất, đơn giản nhưng mỗi chi tiết đều được trau chuốt.</p>
+    </div>
+    <a class="cta rv" style="--d:.3s" href="https://ancafeshop.com/" target="_blank" rel="noopener">Đọc câu chuyện của Ancafe <svg><use href="#ar"/></svg></a>
+  </div>
+  <div class="story-art">
+    <div class="main ph deep clip" data-plxin="0.09"><img id="storyMain" loading="lazy" alt="Dây chuyền Ancafe"></div>
+    <div class="side" data-plx="-0.13"><div class="ph clip" style="--d:.2s"><img id="storySide" loading="lazy" alt="Hoa tai Ancafe"></div></div>
+  </div>
+</section>
+
+<section class="look" id="look">
+  <div class="sec-head">
+    <div>
+      <span class="tag rv">[ Lookbook ]</span>
+      <h2 class="disp h2 split"><span class="line"><span>Đeo mỗi ngày</span></span></h2>
+    </div>
+    <a class="cta ln rv" href="https://www.instagram.com/ancafe.accessories/" target="_blank" rel="noopener">@ancafe.accessories <svg><use href="#ar"/></svg></a>
+  </div>
+  <div class="look-cols" id="lookCols"></div>
+</section>
+
+<section class="service">
+  <div class="rv"><p class="n">[ 01 ]</p><h3>Giao hàng toàn quốc</h3><p>TP.HCM nhận trong 1 đến 2 ngày làm việc, các tỉnh thành khác 3 đến 4 ngày.</p></div>
+  <div class="rv" style="--d:.07s"><p class="n">[ 02 ]</p><h3>Bảo hành 3 tháng</h3><p>Đính lại viên tấm và xi mới miễn phí cho trang sức thiết kế và trang sức vàng.</p></div>
+  <div class="rv" style="--d:.14s"><p class="n">[ 03 ]</p><h3>Chế tác theo yêu cầu</h3><p>Nhận gia công trang sức vàng theo thiết kế và kích cỡ riêng của bạn.</p></div>
+  <div class="rv" style="--d:.21s"><p class="n">[ 04 ]</p><h3>Đổi quà tặng</h3><p>Mua làm quà mà chưa ưng, đổi sang mẫu khác trong 2 đến 3 ngày khi sản phẩm còn nguyên vẹn.</p></div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="ph deep clip" data-plxin="0.08"><img id="visitImg" loading="lazy" alt="Nhẫn Ancafe đeo trên tay"></div>
+  <div class="visit-copy">
+    <div>
+      <span class="tag rv">[ Ghé cửa hàng ]</span>
+      <h2 class="disp h2 split" style="margin-top:18px"><span class="line"><span>Thử tận tay,</span></span><span class="line" style="--d:.08s"><span>chọn món</span></span><span class="line" style="--d:.16s"><span>hợp mình</span></span></h2>
+      <dl class="rv" style="--d:.2s">
+        <div><dt>Địa chỉ</dt><dd>118/15 Trần Quang Diệu, phường Nhiêu Lộc (Quận 3), TP.HCM</dd></div>
+        <div><dt>Giờ mở cửa</dt><dd>9:00 đến 22:00, Thứ 2 đến Chủ nhật</dd></div>
+        <div><dt>Hotline · Zalo</dt><dd><a href="tel:0822973327">0822 973 327</a></dd></div>
+      </dl>
+    </div>
+    <div class="row rv" style="--d:.3s">
+      <a class="cta w" href="https://www.google.com/maps/search/?api=1&query=118%2F15+Tr%E1%BA%A7n+Quang+Di%E1%BB%87u%2C+Qu%E1%BA%ADn+3%2C+TP.HCM" target="_blank" rel="noopener">Chỉ đường <svg><use href="#ar"/></svg></a>
+      <a class="cta ln" href="https://zalo.me/0822973327" target="_blank" rel="noopener">Nhắn Zalo <svg><use href="#ar"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="ftr-top">
+    <div><h4>[ Ancafe Accessories ]</h4><p>Trang sức thiết kế và phụ kiện phong cách Hàn Quốc. Thanh lịch, tinh giản, chỉn chu từng chi tiết.</p></div>
+    <div><h4>Mua sắm</h4><ul>
+      <li><a href="https://ancafeshop.com/collections/nhan" target="_blank" rel="noopener">Nhẫn</a></li>
+      <li><a href="https://ancafeshop.com/collections/hoa-tai" target="_blank" rel="noopener">Hoa tai</a></li>
+      <li><a href="https://ancafeshop.com/collections/nhom-day-chuyen" target="_blank" rel="noopener">Dây chuyền</a></li>
+      <li><a href="https://ancafeshop.com/collections/lac-tay" target="_blank" rel="noopener">Lắc tay</a></li>
+      <li><a href="https://ancafeshop.com/collections/trang-suc-vang" target="_blank" rel="noopener">Trang sức vàng</a></li>
+      <li><a href="https://ancafeshop.com/collections/nhan-cuoi-nhan-doi" target="_blank" rel="noopener">Nhẫn cưới, nhẫn đôi</a></li>
+    </ul></div>
+    <div><h4>Hỗ trợ</h4><ul>
+      <li><a href="https://ancafeshop.com/pages/bao-quan-va-bao-hanh" target="_blank" rel="noopener">Bảo hành và phục vụ thêm</a></li>
+      <li><a href="https://ancafeshop.com/pages/chinh-sach-doi-tra-1" target="_blank" rel="noopener">Chính sách đổi trả</a></li>
+      <li><a href="https://ancafeshop.com/pages/chinh-sach-van-chuyen" target="_blank" rel="noopener">Chính sách vận chuyển</a></li>
+      <li><a href="https://ancafeshop.com/pages/chinh-sach-thanh-toan" target="_blank" rel="noopener">Chính sách thanh toán</a></li>
+      <li><a href="https://ancafeshop.com/pages/chinh-sach-kiem-hang" target="_blank" rel="noopener">Chính sách kiểm hàng</a></li>
+      <li><a href="https://ancafeshop.com/pages/chinh-sach-bao-mat" target="_blank" rel="noopener">Chính sách bảo mật</a></li>
+    </ul></div>
+    <div><h4>Liên hệ</h4><ul>
+      <li><a href="tel:0822973327">0822 973 327</a></li>
+      <li><a href="https://zalo.me/0822973327" target="_blank" rel="noopener">Zalo</a></li>
+      <li><a href="https://www.instagram.com/ancafe.accessories/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.facebook.com/Ancafe.accessories" target="_blank" rel="noopener">Facebook</a></li>
+      <li><a href="https://ancafeshop.com/pages/lien-he" target="_blank" rel="noopener">118/15 Trần Quang Diệu, Quận 3</a></li>
+    </ul></div>
+  </div>
+  <p class="fw" id="fw" aria-hidden="true"><span class="w"><i style="--i:0">A</i><i style="--i:1">n</i></span><span class="w it"><i style="--i:2">c</i><i style="--i:3">a</i><i style="--i:4">f</i><i style="--i:5">e</i></span></p>
+  <div class="ftr-bot"><span>© 2026 Ancafe Accessories</span><span>Bản demo ý tưởng thiết kế trang chủ · Ảnh người mẫu là ảnh minh họa · Giỏ hàng chỉ để minh họa</span></div>
+</footer>
+
+<div class="cursor" id="cursor" aria-hidden="true"><b></b></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+const D = /*DATA*/{"counts":{"nhan":549,"hoa-tai-vang-14k":128,"trang-suc-vang":131,"nhan-cuoi-nhan-doi":76,"nhan-vien-chu-dinh-hon":3,"lac-tay":102,"hoa-tai":519,"nhom-day-chuyen":210,"frontpage":2},"products":{"nhan":[{"t":"Nhẫn viên chủ 5,4li - Timeless Solitaire Ring","h":"nhan-vien-chu-5-4li-timeless-solitaire-ring","p":0,"i":["https://cdn.hstatic.net/products/200000490195/623511953_18070319243447038_2323173727394859489_n_81c9dde58b984f738dc567dbd059e3b9.jpg","https://cdn.hstatic.net/products/200000490195/622540403_18070319261447038_4729011353229477652_n_337f94ac82b04a12a422f35b16620c0f.jpg"]},{"t":"Nhẫn R250K-104-12","h":"nhan-r250k-104-12","p":275000,"i":["https://cdn.hstatic.net/products/200000490195/dsc01444_8632f769d4394dd2bd7956e1a1554190.jpg","https://cdn.hstatic.net/products/200000490195/dsc01441_50d0ad5fd923451d967436cce65bdb16.jpg"]},{"t":"Nhẫn R250K-060-12-VH","h":"nhan-r250k-060-12-vh","p":275000,"i":["https://product.hstatic.net/200000490195/product/r250k-060-12_94b17b9c206144b8bce275a81c45dca7.jpg"]},{"t":"Nhẫn R250K-068-12","h":"nhan-r250k-068-12","p":275000,"i":["https://cdn.hstatic.net/products/200000490195/dsc02632_467b1499d0df464caa9137260de9c9e4.jpg","https://cdn.hstatic.net/products/200000490195/dsc08048_c92f0f3cbc794cc6b13fb6da31850bdf.jpg"]},{"t":"Nhẫn R250K-083-12-VH","h":"nhan-r250k-083-12","p":275000,"i":["https://cdn.hstatic.net/products/200000490195/dsc01428_bf0e54bcf60b421986c962e202c128de.jpg","https://cdn.hstatic.net/products/200000490195/dsc02185_8ebe11e1c23d49f4a25da1521b80b1bb.jpg"]},{"t":"Nhẫn R250K-091-12","h":"nhan-r250k-091-12","p":275000,"i":["https://cdn.hstatic.net/products/200000490195/dsc00780_0938230c7b1f4b8fb765f3f6d14cb8bc.jpg","https://cdn.hstatic.net/products/200000490195/dsc03268_06328cdcaea24d2fba9a9b69b8244dba.jpg"]},{"t":"Nhẫn R250K-101-12-BAC","h":"nhan-r250k-101-12-bac","p":275000,"i":["https://product.hstatic.net/200000490195/product/r250k-101-12_b3e7701d8dde47a5b8c51b7a26177f32.jpg"]},{"t":"Nhẫn R250K-102-12-VH","h":"nhan-r250k-102-12-vh","p":275000,"i":["https://cdn.hstatic.net/products/200000490195/dsc00973_-_copy_93e82cdd54684295b7d21bb4bf89e0f1.jpg","https://cdn.hstatic.net/products/200000490195/dsc00974_7b639e7933544b938bfcb5d29ce7fa4e.jpg"]},{"t":"Nhẫn R250K-105-12-VH","h":"nhan-r250k-105-12","p":275000,"i":["https://cdn.hstatic.net/products/200000490195/dsc01432_51ee86a6507e4b35a5d99b4533e5b87d.jpg","https://cdn.hstatic.net/products/200000490195/dsc01437_2b6eb8a6d86645b7a8215a4a23d0edf5.jpg"]},{"t":"Nhẫn R250K-113-12-VH","h":"nhan-r250k-113-12-vh","p":275000,"i":["https://cdn.hstatic.net/products/200000490195/dsc00928_ee26261ec19d4d509a4f214380bcdaaf.jpg","https://cdn.hstatic.net/products/200000490195/img_5076_1a77f2637dc04c62be94b33a0653ab83.jpg"]},{"t":"Nhẫn R250K-128-12-VH","h":"nhan-r250k-128-12","p":275000,"i":["https://cdn.hstatic.net/products/200000490195/dsc01166_0bf501500f2843d7b09871fa43e1bfb6.jpg","https://cdn.hstatic.net/products/200000490195/dsc01170_40527ac748f043638868b023e85e1e54.jpg"]},{"t":"Nhẫn R250K-139-12","h":"nhan-r250k-139-12","p":275000,"i":["https://cdn.hstatic.net/products/200000490195/dsc01203_d706a2d2e5a14630adc7fb238cfcb777.jpg","https://cdn.hstatic.net/products/200000490195/dsc01204_7f60688804b64db487b1a3f0c319d846.jpg"]},{"t":"Nhẫn R250K-009-12-VH","h":"nhan-r250k-009-12","p":275000,"i":["https://cdn.hstatic.net/products/200000490195/dsc00755_feff8b77133f42a7990d0e8a03f6f78d.jpg","https://cdn.hstatic.net/products/200000490195/dsc03370_af64d55310824dc0895b67590cdfa9bc.jpg"]},{"t":"Nhẫn R250K-012-12-VH","h":"nhan-r250k-012-12-vh","p":275000,"i":["https://cdn.hstatic.net/products/200000490195/dsc00826_508af74e0bf64854ba5692c6b73af589.jpg","https://cdn.hstatic.net/products/200000490195/dsc02880_58fe25ff45a148c48eaafec0e47c7070.jpg"]}],"hoa-tai":[{"t":"Hoa tai ER390K-003-VH","h":"hoa-tai-er390k-003-vh","p":429000,"i":["https://cdn.hstatic.net/products/200000490195/dsc02150_cdeef67ad4a94595b0f9dd74210c7e88.jpg","https://cdn.hstatic.net/products/200000490195/dsc06370_d417d51171bd45e793740b9a7934dec1.jpg"]},{"t":"Hoa tai ER250K-001","h":"ancafe-accessories-hoa-tai-er250k-001","p":275000,"i":["https://cdn.hstatic.net/products/200000490195/dsc08091_2260334cb8ad40b39303d8cfa87283e6.jpg","https://cdn.hstatic.net/products/200000490195/dsc08213_36b2df69e2b340b293f440232eb9fa1a.jpg"]},{"t":"Hoa tai ER250K-002","h":"ancafe-accessories-hoa-tai-er250k-002","p":275000,"i":["https://cdn.hstatic.net/products/200000490195/dsc08082_50e242b46c094d71953da593a3f81677.jpg","https://cdn.hstatic.net/products/200000490195/dsc08269_e9ae892fad3d44bcbe6df4393c6e0090.jpg"]},{"t":"Hoa tai ER250K-003","h":"ancafe-accessories-hoa-tai-er250k-003","p":275000,"i":["https://cdn.hstatic.net/products/200000490195/dsc08073_d124a687d1d546778f04b06603e830f8.jpg","https://cdn.hstatic.net/products/200000490195/dsc08274_cc1bd8431eec426e9dd1b89e62846d3d.jpg"]},{"t":"Hoa tai ER250K-004","h":"ancafe-accessories-hoa-tai-er250k-004","p":275000,"i":["https://cdn.hstatic.net/products/200000490195/er250k-004_4682c2e3d28c4d8ea42c4250e40b9338.png","https://cdn.hstatic.net/products/200000490195/dsc09487_20ea7febf34a4e6681cb21545c8942a7.jpg"]},{"t":"Hoa tai ER250K-005","h":"ancafe-accessories-hoa-tai-er250k-005","p":275000,"i":["https://cdn.hstatic.net/products/200000490195/dsc08063_72495d02b99745fca1f809861e30b3de.jpg","https://cdn.hstatic.net/products/200000490195/dsc08229__1__6ab026fc1da34cc7a609684139705386.jpg"]},{"t":"Hoa tai ER250K-006","h":"ancafe-accessories-hoa-tai-er250k-006","p":275000,"i":["https://cdn.hstatic.net/products/200000490195/er250k-006_649d6dac2c314897b935a81a7efa307c.png"]},{"t":"Hoa tai ER250K-007","h":"ancafe-accessories-hoa-tai-er250k-007","p":275000,"i":["https://cdn.hstatic.net/products/200000490195/er250k-007_28eee9468240480e80761ee0216e9cc3.png"]},{"t":"Hoa tai ER250K-008","h":"ancafe-accessories-hoa-tai-er250k-008","p":275000,"i":["https://cdn.hstatic.net/products/200000490195/dsc08049_fe3a07d2c06a4c70937388d59a45e263.jpg","https://cdn.hstatic.net/products/200000490195/dsc08243_902b4f2374c04476ab6bd99754060bde.jpg"]},{"t":"Hoa tai ER250K-009-HOA ĐEN","h":"ancafe-accessories-hoa-tai-er250k-009-hoa-den","p":275000,"i":["https://cdn.hstatic.net/products/200000490195/dsc07992_a79981f1b4714794bf324a81fbef0828.jpg","https://cdn.hstatic.net/products/200000490195/er250k-009-hoa_den_745d0cb924f94801b9b46fb75ac028eb.png"]},{"t":"Hoa tai ER250K-009-HOA TRẮNG","h":"ancafe-accessories-hoa-tai-er250k-009-hoa-trang","p":275000,"i":["https://cdn.hstatic.net/products/200000490195/dsc08026_229d08356a1a4c499481e0de3e2d55ad.jpg","https://cdn.hstatic.net/products/200000490195/er250k-009-hoa_trang_524b7d5170da4cc2bcc8de9360022463.png"]},{"t":"Hoa tai ER250K-009-HOA VÀNG","h":"ancafe-accessories-hoa-tai-er250k-009-hoa-vang","p":275000,"i":["https://cdn.hstatic.net/products/200000490195/dsc08002_1ef76d6d69f347faa9a413924640d4a9.jpg","https://cdn.hstatic.net/products/200000490195/er250k-009-hoa_v_ng_bfd5ca97bf5541459341f23baf6472fe.png"]},{"t":"Hoa tai ER250K-010-BAC","h":"ancafe-accessories-hoa-tai-er250k-010-bac","p":275000,"i":["https://cdn.hstatic.net/products/200000490195/dsc06631_231b21175428406cac87bff9546c01d0.jpg","https://cdn.hstatic.net/products/200000490195/er250k-010-bac_9ee71e3d0c664cee8a2710839987ecb0.png"]},{"t":"Hoa tai ER250K-011","h":"ancafe-accessories-hoa-tai-er250k-011","p":275000,"i":["https://cdn.hstatic.net/products/200000490195/er250k-011_b937b24e89824f858fea7e15356e986b.png","https://cdn.hstatic.net/products/200000490195/dsc09497_1805d9a09ea74abfa564e9c7b07b8e26.jpg"]}],"nhom-day-chuyen":[{"t":"Dây chuyền NL1300K-001-VH","h":"ancafe-accessories-day-chuyen-nl850k-002-vh","p":1300000,"i":["https://cdn.hstatic.net/products/200000490195/nl850k-002-vh_169436dfe83044f2ac6f9217a05d6b28.png","https://cdn.hstatic.net/products/200000490195/img_0208_caebef11adbe40deb19bf94357f00c81.jpg"]},{"t":"Dây chuyền NL1300K-002","h":"ancafe-accessories-day-chuyen-nl1300k-002","p":1430000,"i":["https://cdn.hstatic.net/products/200000490195/nl1300k-002_c8ad26ee1012487bae445400084d0014.jpg"]},{"t":"Dây chuyền NL2900K-001","h":"ancafe-accessories-day-chuyen-nl2900k-001","p":3190000,"i":["https://cdn.hstatic.net/products/200000490195/nl2900k-001_0f880d93acd94316814c75fb6b743f1f.jpg"]},{"t":"Dây chuyền NL350K-001","h":"day-chuyen-nl350k-001","p":385000,"i":["https://cdn.hstatic.net/products/200000490195/e6caf7cd-face-4415-a6b8-e7c5cdea7bdb_104d3b6b49a1499b9c14d29ddb8021f1.jpg","https://cdn.hstatic.net/products/200000490195/img_0678_f44d43331da643249cd0fa6103d2e866.jpg"]},{"t":"Dây chuyền NL350K-002-VH","h":"day-chuyen-nl350k-002","p":350000,"i":["https://cdn.hstatic.net/products/200000490195/618120f6-2411-4dee-b8eb-9980f3907eba_ad0a8123edac4c9d9d0049599d9535c8.jpg","https://cdn.hstatic.net/products/200000490195/dsc01414_d85db076e5de4eacac4d387000859791.jpg"]},{"t":"Dây chuyền NL350K-003","h":"day-chuyen-nl350k-003","p":385000,"i":["https://cdn.hstatic.net/products/200000490195/dsc01266_9e443525bfb5481f92c5cdc01301c404.jpg","https://cdn.hstatic.net/products/200000490195/4910781c-fc64-4c39-86ae-c0d926ac3af8_8844b4cf7192410e9c512143767d45ab.jpg"]},{"t":"Dây chuyền NL350K-004","h":"day-chuyen-nl350k-004","p":385000,"i":["https://cdn.hstatic.net/products/200000490195/img_2907_f2af69b1ca2a419d84245c53de092469.jpg","https://cdn.hstatic.net/products/200000490195/dsc01323_7302b0c08e7f49399047fd1e8fd7e214.jpg"]},{"t":"Dây chuyền NL350K-010-BAC","h":"day-chuyen-nl350k-010-bac","p":385000,"i":["https://cdn.hstatic.net/products/200000490195/img_1334_8a8b06bf38fd42c4bb63d5d6585d9df7.jpg","https://product.hstatic.net/200000490195/product/nl350k-010-bac_b40572d9974d4dd8a00496e1b64122e6.jpg"]},{"t":"Dây chuyền NL350K-010-VH","h":"day-chuyen-nl350k-010-vh","p":385000,"i":["https://cdn.hstatic.net/products/200000490195/img_1331_772df87ee62b4effabfe89bec2556650.jpg","https://cdn.hstatic.net/products/200000490195/img_1330__1__6e44eaacb3384a039d0ee33a141e0d66.jpg"]},{"t":"Dây chuyền NL350K-012","h":"day-chuyen-nl350k-012","p":385000,"i":["https://cdn.hstatic.net/products/200000490195/0cb5f99a-537c-48b4-bae8-f73c82a5cece_3e9dc86cb6f5436db42a532a6e02163b.jpg","https://product.hstatic.net/200000490195/product/nl350k-012_279bb7989de44a59923b964ed7114918.jpg"]},{"t":"Dây chuyền NL350K-014-VH","h":"day-chuyen-nl350k-014","p":385000,"i":["https://cdn.hstatic.net/products/200000490195/75398979-e2e4-4600-a445-325605289da2_e3fd3d5917c745c2a16ad4bee2b2b7d8.jpg","https://cdn.hstatic.net/products/200000490195/411e8a79-dd4d-4204-84b9-af95664be73a_3efd0450362b4899850f75f528aae81a.jpg"]},{"t":"Dây chuyền NL350K-017-VH","h":"ancafe-accessories-day-chuyen-nl350k-017-vh","p":385000,"i":["https://cdn.hstatic.net/products/200000490195/dsc01350_445644560b224ec296344da6a745f5c8.jpg","https://product.hstatic.net/200000490195/product/nl350k-017-vh_c82b0002fe3f4a6eb752a08f4200e89c.jpg"]},{"t":"Dây chuyền NL350K-018-VH","h":"ancafe-accessories-day-chuyen-nl350k-018-vh","p":385000,"i":["https://product.hstatic.net/200000490195/product/nl350k-018-vh_ca2901aceecb4c95b8f24d42b177f0d4.jpg"]},{"t":"Dây chuyền NL350K-019-VH","h":"ancafe-accessories-day-chuyen-nl350k-019-vh","p":350000,"i":["https://product.hstatic.net/200000490195/product/nl350k-019-vh_66f5904dfec94207bd3488eafc00a306.jpg"]}],"lac-tay":[{"t":"Lắc tay BL290K-001-VH","h":"lac-tay-bl290k-001","p":319000,"i":["https://cdn.hstatic.net/products/200000490195/92f4c324-869f-4fd9-8af4-11ff9b465cd5_6fcca354d3874893afa2b76fed14551a.jpg","https://product.hstatic.net/200000490195/product/bl290k-001_e65cd46a990c42729392f7e67bceeeb1.jpg"]},{"t":"Lắc tay BL290K-002","h":"lac-tay-bl290k-002","p":319000,"i":["https://cdn.hstatic.net/products/200000490195/dsc08715_003fcd1337ce4eb2bac38457a60b7a76.jpg","https://cdn.hstatic.net/products/200000490195/dsc08718_-_copy_fb4cb6e77e0f43c688fa086eca79974b.jpg"]},{"t":"Lắc tay BL290K-003","h":"lac-tay-bl290k-003","p":319000,"i":["https://cdn.hstatic.net/products/200000490195/dsc08721_3100e426b02b4b7d8502786be20dd49c.jpg","https://cdn.hstatic.net/products/200000490195/dsc08729_-_copy_e4437b924e9c44f7a0201e304fb1f532.jpg"]},{"t":"Lắc tay BL290K-004","h":"lac-tay-bl290k-004","p":319000,"i":["https://cdn.hstatic.net/products/200000490195/dsc08750_5423ef6ca16c40529c0c7fffbc9b06a5.jpg","https://cdn.hstatic.net/products/200000490195/img_7881_77375b35452344478afa5f399c3dcd39.jpg"]},{"t":"Lắc tay BL290K-005","h":"lac-tay-bl290k-005","p":319000,"i":["https://cdn.hstatic.net/products/200000490195/dsc08757__1__ab00f9c0c3344d019f3a5f13ce34888f.jpg","https://cdn.hstatic.net/products/200000490195/dsc08762_d9f536798b30488e8027dbe0375d3a00.jpg"]},{"t":"Lắc tay BL290K-006","h":"lac-tay-bl290k-006","p":319000,"i":["https://cdn.hstatic.net/products/200000490195/4311206a-040b-4cfd-a553-9158d1db4076_a0b5ed39a6d14027a6b0a6c5c76a3395.jpg","https://cdn.hstatic.net/products/200000490195/96e592a6-8988-4742-ae1d-d933de132ec9_c459f281e6b2470d801cf8c2dfd19fec.jpg"]},{"t":"Lắc tay BL290K-007","h":"lac-tay-bl290k-007","p":319000,"i":["https://cdn.hstatic.net/products/200000490195/962de93b-1a0e-4965-b949-7479cde15bd6_6685285ef92f468198cd03dfa578c702.jpg","https://cdn.hstatic.net/products/200000490195/6fbe81b1-a3ea-4fd9-a530-2a91311595be_6cb108341d5445ed962b0767d5332c38.jpg"]},{"t":"Lắc tay BL290K-008","h":"lac-tay-bl290k-008","p":319000,"i":["https://cdn.hstatic.net/products/200000490195/dsc00935_095bc8fc723545629d82a1a43c63c892.jpg","https://cdn.hstatic.net/products/200000490195/dsc01183_6c3a9be1d0d7466da3bb2a29fbbc26a7.jpg"]},{"t":"Lắc tay BL290K-009","h":"lac-tay-bl290k-009","p":319000,"i":["https://cdn.hstatic.net/products/200000490195/dsc09082_38f73d26b1664a20a45aacbe42eedc28.jpg","https://cdn.hstatic.net/products/200000490195/bl290k-009_9bee3fdddf0f4805af5e5484df5c7e42.png"]},{"t":"Lắc tay BL290K-010","h":"lac-tay-bl290k-010","p":319000,"i":["https://cdn.hstatic.net/products/200000490195/dsc07034_141898d01e3a4c81a0c5587b625ac0dc.jpg","https://cdn.hstatic.net/products/200000490195/dscf1718_0d2fe2c5ff7e43b1b2745a9a347049da.jpg"]},{"t":"Lắc tay BL290K-011","h":"lac-tay-bl290k-011","p":319000,"i":["https://cdn.hstatic.net/products/200000490195/dsc09181_b6af79c3e66743fdb79c2f2a4491d4aa.jpg","https://cdn.hstatic.net/products/200000490195/dsc09181__1__6913bd2c570c4455aebc38236519370b.jpg"]},{"t":"Lắc tay BL290K-012","h":"ancafe-accessories-lac-tay-bl290k-012-bac","p":319000,"i":["https://cdn.hstatic.net/products/200000490195/img_4588_830b8ea254cd4c6eb5dfae3878fd8ebb.jpg","https://cdn.hstatic.net/products/200000490195/8f1ccfe6-4187-467f-8f9b-05854bda33a8_4975adfc64bf43fdb4ed0c09f0893c69.jpg"]},{"t":"Lắc tay BL290K-015-BAC","h":"lac-tay-bl290k-015","p":319000,"i":["https://cdn.hstatic.net/products/200000490195/62ddd93d-719e-47d1-a614-d1da3290e1c7_7328f833fde448b9a46725ffb622dbdf.jpg","https://cdn.hstatic.net/products/200000490195/88ceb032-857c-4f55-982b-4fe0453e6cdc_aceecd34016c4891b33284a2a5339404.jpg"]},{"t":"Lắc tay BL290K-020","h":"ancafe-accessories-lac-tay-bl290k-020","p":319000,"i":["https://cdn.hstatic.net/products/200000490195/dsc05592_86eafa78c5f045e7b245db08ec3e3543.jpg","https://cdn.hstatic.net/products/200000490195/dsc05690_6e2bc48697294218aa028e0abb4b79e7.jpg"]}],"trang-suc-vang":[{"t":"Hoa tai kim cương nuôi cấy 3li vàng 14k","h":"ancafe-shop-hoa-tai-kim-cuong-lab-3li-vang-14k","p":3300000,"i":["https://cdn.hstatic.net/products/200000490195/6185707952807807976_05a490535bfd457a9bd8380e7ea3799a.jpg","https://cdn.hstatic.net/products/200000490195/6185707952807807977_2eac2356277740b789471e49dd4bfe43.jpg"]},{"t":"Đôi hoa tai vàng 14k chuỗi hạt bi (ER-GLD-059)","h":"ancafe-shop-doi-hoa-tai-vang-14k-chuoi-hat-bi","p":4800000,"i":["https://product.hstatic.net/200000490195/product/upload_8739d42933de4ddf9c071cb7fc5f2ce0.jpg","https://product.hstatic.net/200000490195/product/upload_f1d1764004a642c2a681e16181ae1f4d.jpg"]},{"t":"Đôi hoa tai vàng 14k hoa 4 cánh đính đá (ER-GLD-029)","h":"doi-hoa-tai-vang-14k-hoa-4-canh-dinh-da","p":4500000,"i":["https://cdn.hstatic.net/products/200000490195/dsc05907_e5d4cf808abe4e1dbaf3f23bf1c0655f.jpg","https://cdn.hstatic.net/products/200000490195/dsc05908_97b41493278f440eb74012e89e67462a.jpg"]},{"t":"Đôi hoa tai vàng 14k kim cương nuôi cấy 4li5 (ER-GLD-032)","h":"doi-hoa-tai-vang-14k-kim-cuong-lab-4li5","p":7900000,"i":["https://cdn.hstatic.net/products/200000490195/dsc05876_ec083a5fe75142c5a4f072144a06d173.jpg","https://cdn.hstatic.net/products/200000490195/dsc05879_bb92f3c00ebf44eab54caa9971edcc24.jpg"]},{"t":"Đôi hoa tai vàng 14k trái tim kim cương nuôi cấy (ER-GLD-053)","h":"doi-hoa-tai-vang-14k-trai-tim-kim-cuong-nuoi-cay","p":8500000,"i":["https://cdn.hstatic.net/products/200000490195/c1c5cca7-bf0e-47bc-9a1c-2a27838954cf_f0f5852c2ae94d5789c01cc8f81a3c28.jpg","https://cdn.hstatic.net/products/200000490195/dsc07783_117118fea8df41fb905c9ae1fe771bd1.jpg"]},{"t":"Hoa tai thỏ trơn vàng 14k (ER-GLD-096)","h":"hoa-tai-tho-tron-vang-14k-er-gld-096","p":1870000,"i":["https://cdn.hstatic.net/products/200000490195/dsc08046_2a6a5ae7bc2f4c22b5182a2837ea014a.jpg","https://cdn.hstatic.net/products/200000490195/dsc08047_3c8478e7f8244b259fadcafad9ff180d.jpg"]},{"t":"Hoa tai vàng 14k 3 hoa dài (ER-GLD-091)","h":"hoa-tai-vang-14k-3-hoa-dai-er-gld-091","p":2400000,"i":["https://cdn.hstatic.net/products/200000490195/dsc01574_8c572af52f804aafb2972b5348cdd4c1.jpg","https://cdn.hstatic.net/products/200000490195/dsc01575_3008cffafd3f4d1da5b094fa1649cb1b.jpg"]},{"t":"Hoa tai vàng 14k vô cực (ER-GLD-039)","h":"hoa-tai-vang-14k-er-gld-039","p":2090000,"i":["https://cdn.hstatic.net/products/200000490195/dsc08790_b898fef9ea2a494a89b843d8cb7fee04.jpg","https://cdn.hstatic.net/products/200000490195/dsc03096_67aa8c1e0f294be6ac21ee202c360a6d.jpg"]},{"t":"Hoa tai vàng 14K 2 bông hoa ghép (ER-GLD-085)","h":"hoa-tai-vang-14k-2-bong-hoa-ghep","p":2450000,"i":["https://cdn.hstatic.net/products/200000490195/c46881c8-1d93-47a5-960b-50f2bf8467e8_cef1e5e0e9064ea980339b9385d840c4.jpg","https://cdn.hstatic.net/products/200000490195/dsc07934_7c07475463a54f69b9e97066c6b4621e.jpg"]},{"t":"Hoa tai vàng 14k 3 bi họa tiết đính dài (ER-GLD-094)","h":"hoa-tai-vang-14k-3-bi-hoa-tiet-dinh-dai-er-gld-094","p":1870000,"i":["https://cdn.hstatic.net/products/200000490195/dsc08014_9246c048181a42c89b7a943ac154cc84.jpg","https://cdn.hstatic.net/products/200000490195/dsc09549_1dd2afd30a174021853240abf8040381.jpg"]},{"t":"Hoa tai vàng 14K 3 viên đá màu (ER-GLD-069)","h":"hoa-tai-vang-14k-3-vien-da-mau","p":2090000,"i":["https://cdn.hstatic.net/products/200000490195/dsc06729_296bc15f2a3c40e6a32533de0063dde9.jpg","https://cdn.hstatic.net/products/200000490195/dsc01292_be84d8565f14470981244e71b5a285ed.jpg"]},{"t":"Hoa tai vàng 14K 4 lá đá ecz ( ER-GLD-133)","h":"hoa-tai-vang-14k-4-la-da-ecz-er-gld-133","p":2310000,"i":["https://cdn.hstatic.net/products/200000490195/img_9607_86d6dc88e16a4779a7c2719f324864e1.jpg","https://cdn.hstatic.net/products/200000490195/img_0609_6fbd1904533f493b92d8bd718bf2f974.jpg"]}],"nhan-cuoi-nhan-doi":[{"t":"Nhẫn đôi thiết kế theo yêu cầu - 01","h":"nhan-doi-thiet-ke-theo-yeu-cau","p":0,"i":["https://cdn.hstatic.net/products/200000490195/dsc05267_1319331d881f42bd8563972467ed534d.jpg","https://cdn.hstatic.net/products/200000490195/dsc05257_c728c75021d34bbfaa07ab875afc20ca.jpg"]},{"t":"Nhẫn đôi thiết kế theo yêu cầu - 02","h":"nhan-doi-thiet-ke-theo-yeu-cau-1","p":0,"i":["https://cdn.hstatic.net/products/200000490195/dsc05215_a01b72876d9c49a6adf50f3cdad02f2c.jpg","https://cdn.hstatic.net/products/200000490195/dsc05220_a58bbd92fe0a4953ba3e1293469325e0.jpg"]},{"t":"Nhẫn đôi thiết kế theo yêu cầu - 03","h":"nhan-doi-thiet-ke-theo-yeu-cau-2","p":0,"i":["https://cdn.hstatic.net/products/200000490195/dsc05231_34c65e2e38704b579c95291e1aa23d0d.jpg","https://cdn.hstatic.net/products/200000490195/dsc05239_eeb2dc41875747458b49b3775c643cf9.jpg"]},{"t":"Nhẫn đôi thiết kế theo yêu cầu - 04","h":"nhan-doi-thiet-ke-theo-yeu-cau-04","p":0,"i":["https://cdn.hstatic.net/products/200000490195/dsc05279_a730b4fb49d84aafa33203298a898b87.jpg","https://cdn.hstatic.net/products/200000490195/dsc05274_d27d1abe459e48d3a2f642ebb8874d40.jpg"]},{"t":"Nhẫn đôi thiết kế theo yêu cầu - 05","h":"nhan-doi-thiet-ke-theo-yeu-cau-05","p":0,"i":["https://cdn.hstatic.net/products/200000490195/5027dc02-35f1-4f10-944a-ebbe12551701_859962395e7243b2b87ed1d6bf12c7a3.jpg","https://cdn.hstatic.net/products/200000490195/30180533-b806-4d46-b7f8-68181e438aa2_9e67d283e0e941ffbdb8b91320e5df1f.jpg"]},{"t":"Nhẫn đôi thiết kế theo yêu cầu - 06","h":"nhan-doi-thiet-ke-theo-yeu-cau-06","p":0,"i":["https://cdn.hstatic.net/products/200000490195/021ebe60-d591-4377-8874-e4afc96e4f86_e454d64c9d3a4061ba0ffe36ed5b6459.jpg","https://cdn.hstatic.net/products/200000490195/a569a5cd-68ad-445c-badf-24b70cb2c9ff_79ffa6c26fe948ffb4443fa6b8d560ed.jpg"]},{"t":"Nhẫn đôi thiết kế theo yêu cầu - 07","h":"nhan-doi-thiet-ke-theo-yeu-cau-07","p":0,"i":["https://cdn.hstatic.net/products/200000490195/dsc05471_10c4f972405847ffa0bacb122b683cb5.jpg","https://cdn.hstatic.net/products/200000490195/dsc05472_f2ecfd7484a3425facc28133516aec09.jpg"]},{"t":"Nhẫn đôi thiết kế theo yêu cầu - 10","h":"nhan-doi-thiet-ke-theo-yeu-cau-10","p":0,"i":["https://cdn.hstatic.net/products/200000490195/dsc05049_db11820774ee4f249551b01b60f6d53c.jpg","https://cdn.hstatic.net/products/200000490195/dsc05041_17a96563252e45c7953502bd62cfde9d.jpg"]},{"t":"Nhẫn đôi Faceted wedding band","h":"nhan-doi-thiet-ke-theo-yeu-cau-08","p":0,"i":["https://cdn.hstatic.net/products/200000490195/dsc07504_89b66849dda8457bbe2b3454a582361f.jpg","https://cdn.hstatic.net/products/200000490195/dsc07500_390bd2b6f04e4f538003556844e3f508.jpg"]},{"t":"Nhẫn đôi thiết kế theo yêu cầu - 09","h":"nhan-doi-thiet-ke-theo-yeu-cau-09","p":0,"i":["https://cdn.hstatic.net/products/200000490195/dsc05068_0a8f6ee350de4e2e9739825632a47b49.jpg","https://cdn.hstatic.net/products/200000490195/dsc05066_e27a0e1b00ef4b3c83711ab516a13f20.jpg"]},{"t":"Nhẫn đôi thiết kế theo yêu cầu - 11","h":"nhan-doi-thiet-ke-theo-yeu-cau-11","p":0,"i":["https://cdn.hstatic.net/products/200000490195/dsc00336_50d0d613e44c46d6871bd319b55d15e2.jpg","https://cdn.hstatic.net/products/200000490195/dsc00323_9c712c01efe142d0ab649a581fc7120e.jpg"]},{"t":"Nhẫn đôi thiết kế theo yêu cầu - 12","h":"nhan-doi-thiet-ke-theo-yeu-cau-12","p":0,"i":["https://cdn.hstatic.net/products/200000490195/dsc00424_76000fd8bbea4ef1a0484ee4c00d5feb.jpg","https://cdn.hstatic.net/products/200000490195/dsc00417_595def3974274fe7adf034ce85174450.jpg"]}],"nhan-vien-chu-dinh-hon":[{"t":"Nhẫn viên chủ 5,4li - Timeless Solitaire Ring","h":"nhan-vien-chu-5-4li-timeless-solitaire-ring","p":0,"i":["https://cdn.hstatic.net/products/200000490195/623511953_18070319243447038_2323173727394859489_n_81c9dde58b984f738dc567dbd059e3b9.jpg","https://cdn.hstatic.net/products/200000490195/622540403_18070319261447038_4729011353229477652_n_337f94ac82b04a12a422f35b16620c0f.jpg"]},{"t":"Nhẫn viên chủ đính hôn shape Oval - 1 Carat","h":"nhan-vien-chu-dinh-hon-shape-oval-1-carat","p":0,"i":["https://cdn.hstatic.net/products/200000490195/620726108_18069917591447038_8529438456042954803_n_55d7f0bae8c64c94a0895a070a3230c7.jpg","https://cdn.hstatic.net/products/200000490195/621190540_18069917543447038_5372455619723843941_n_75cddcd17d484601a18eb960f3efdd1a.jpg"]},{"t":"Nhẫn viên chủ shape Oval - 4 chấu đôi","h":"nhan-vien-chu-shape-oval-4-chau-doi","p":0,"i":["https://cdn.hstatic.net/products/200000490195/640372025_17906818950360454_992422169742832843_n_8bf744d64ca2499f8cc073c4c006dfa4.jpg","https://cdn.hstatic.net/products/200000490195/640846326_17906818941360454_8313982942799326804_n_c11fbcf71eae476280d0d329417af35b.jpg"]}]}}/*END*/;
+const SITE = 'https://ancafeshop.com';
+const THEME = 'https://theme.hstatic.net/200000490195/1000842369/14/';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const mqPin = matchMedia('(min-width:901px)');
+const sz = (u, s) => u.replace(/(\.(?:jpe?g|png))$/i, '_' + s + '$1');
+const money = n => n > 0 ? n.toLocaleString('vi-VN') + '₫' : 'Liên hệ báo giá';
+const find = (col, h) => (D.products[col] || []).find(p => p.h === h);
+const pic = (col, h, i = 0) => { const p = find(col, h); return p && (p.i[i] || p.i[0]); };
+const count = h => D.counts[h] || 0;
+const AR = '<svg><use href="#ar"/></svg>';
+const SQ = `<span class="sq">${AR}${AR}</span>`;
+const imgTag = (u, alt, sizes, cls = '', lazy = true) => u.includes('theme.hstatic')
+  ? `<img class="${cls}" ${lazy ? 'loading="lazy"' : ''} decoding="async" draggable="false" src="${u}" alt="${esc(alt)}">`
+  : `<img class="${cls}" ${lazy ? 'loading="lazy"' : ''} decoding="async" draggable="false" src="${sz(u,'1024x1024')}" srcset="${sz(u,'grande')} 400w, ${sz(u,'1024x1024')} 700w" sizes="${sizes}" alt="${esc(alt)}" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='${u}'">`;
+
+/* ---------- nội dung động ---------- */
+const WORDS = ['Less is more', 'Ít nhưng mà chất', 'Đẹp không áp lực', 'Thanh lịch mỗi ngày', 'Chỉn chu từng chi tiết'];
+$('#ticker').innerHTML = [...WORDS, ...WORDS, ...WORDS, ...WORDS].map(t => `<span>${t}</span>`).join('');
+
+const stEl = $('#stText');
+{ let html = '';
+  stEl.textContent.split('|').forEach((part, i) => part.split(/\s+/).filter(Boolean).forEach(w => html += `<span${i % 2 ? ' class="hl"' : ''}>${w}</span> `));
+  stEl.innerHTML = html; }
+const stWords = $$('span', stEl);
+
+const CATS = [
+  ['Nhẫn', 'nhan', THEME + 'slideshow_3.jpg?v=156'],
+  ['Hoa tai', 'hoa-tai', THEME + 'block_home_category2.jpg?v=156'],
+  ['Dây chuyền', 'nhom-day-chuyen', THEME + 'block_home_category1.jpg?v=156'],
+  ['Lắc tay', 'lac-tay', pic('lac-tay', 'lac-tay-bl290k-003')],
+  ['Trang sức vàng', 'trang-suc-vang', pic('trang-suc-vang', 'ancafe-shop-doi-hoa-tai-vang-14k-chuoi-hat-bi')],
+  ['Nhẫn cưới, nhẫn đôi', 'nhan-cuoi-nhan-doi', THEME + 'slideshow_4.jpg?v=156'],
+].filter(c => c[2]);
+
+// hero: ô bộ sưu tập tự chuyển
+const cPh = $('#cPh'), cDots = $('#cDots'), cName = $('#cName');
+cPh.innerHTML = CATS.map(([n, h, img], i) => `<a class="${i ? '' : 'on'}" href="${SITE}/collections/${h}" target="_blank" rel="noopener">${imgTag(img, n, '300px', '', false)}</a>`).join('');
+cDots.innerHTML = CATS.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('');
+let cI = 0, cT;
+function cGo(i) { cI = (i + CATS.length) % CATS.length;
+  $$('a', cPh).forEach((a, k) => a.classList.toggle('on', k === cI)); $$('i', cDots).forEach((d, k) => d.classList.toggle('on', k === cI));
+  cName.textContent = `( ${CATS[cI][0]} · ${count(CATS[cI][1])} mẫu )`;
+  clearInterval(cT); cT = setInterval(() => cGo(cI + 1), 3600); }
+$('#cPrev').onclick = () => cGo(cI - 1); $('#cNext').onclick = () => cGo(cI + 1); cGo(0);
+
+// hero: ô sản phẩm bên phải + ô nhỏ
+const heroP = find('trang-suc-vang', 'ancafe-shop-hoa-tai-kim-cuong-lab-3li-vang-14k') || D.products['trang-suc-vang'][0];
+$('#heroSide').innerHTML = `
+  <a class="tile p-tile hf hov" style="--d:1.3s" href="${SITE}/products/${heroP.h}" target="_blank" rel="noopener">
+    <h3>${esc(heroP.t.replace(/\s*vàng 14k/i, ''))}</h3><small>( Vàng 14K )</small>
+    <div class="ph">${imgTag(heroP.i[0], heroP.t, '260px', '', false)}</div>
+    <div class="p-foot"><span>Giá<b>${money(heroP.p)}</b></span>${SQ}</div>
+  </a>
+  <a class="cta hf" style="--d:1.4s" href="#shop">Khám phá sản phẩm ${AR}</a>`;
+const miniP = find('nhan', 'nhan-r250k-104-12') || D.products.nhan[1];
+$('#mTileWrap').innerHTML = `<a class="m-tile tile" href="${SITE}/products/${miniP.h}" target="_blank" rel="noopener">
+  <div><h3>Nhẫn mảnh đính đá</h3><small>( ${esc((miniP.t.match(/R\d\S*/) || [''])[0])} )</small><b>${money(miniP.p)}</b></div>
+  <span class="ph">${imgTag(miniP.i[0], miniP.t, '130px', '', false)}</span></a>`;
+
+// collections
+const track = $('#catsTrack');
+track.insertAdjacentHTML('beforeend', CATS.map(([name, h, img], i) => `
+  <a class="cat rv hov" style="--d:${Math.min(i, 3) * 80}ms" href="${SITE}/collections/${h}" target="_blank" rel="noopener" data-cursor="Xem">
+    <div class="ph">${imgTag(img, name, '(max-width:900px) 72vw, 32vw')}</div>
+    <span class="cat-label"><b>${name}</b><small>( ${count(h)} mẫu )</small></span>
+    <span class="cat-n">0${i + 1}</span>${SQ}
+  </a>`).join('') + `<div class="cats-end"><a class="cta" href="${SITE}/collections/all" target="_blank" rel="noopener">Xem tất cả bộ sưu tập ${AR}</a><a class="cta w" href="#bespoke">Chế tác theo yêu cầu ${AR}</a></div>`);
+const catImgs = $$('.cat .ph img', track);
+
+// product cards
+function card(p, i, sizes) {
+  const a = p.i[0], b = p.i[1];
+  return `<article class="card rv" style="--d:${i * 60}ms">
+    <div class="card-top">
+      <a class="card-media ph" href="${SITE}/products/${p.h}" target="_blank" rel="noopener">
+        ${imgTag(a, p.t, sizes, 'a')}
+        ${b ? `<img class="b" decoding="async" draggable="false" data-src="${sz(b,'1024x1024')}" alt="" onload="this.classList.add('ld')">` : ''}
+      </a>
+      ${p.p > 0 ? `<button class="quick" data-add="${esc(p.t)}" aria-label="Thêm vào giỏ"><span>Thêm vào giỏ</span></button>` : ''}
+    </div>
+    <div class="card-info"><h3>${esc(p.t)}</h3><p>( ${money(p.p)} )</p></div>
+  </article>`;
+}
+const TABS = [['nhan', 'Nhẫn'], ['hoa-tai', 'Hoa tai'], ['nhom-day-chuyen', 'Dây chuyền'], ['lac-tay', 'Lắc tay']];
+const grid = $('#grid'), tabsEl = $('#tabs'), more = $('#shopMore');
+tabsEl.innerHTML = TABS.map(([h, n], i) => `<button class="tab${i ? '' : ' on'}" role="tab" data-col="${h}">${n}</button>`).join('');
+function fillGrid(col) {
+  const [, name] = TABS.find(t => t[0] === col);
+  const items = D.products[col].filter(p => p.p > 0 && p.i.length > 1).slice(0, 8);
+  grid.innerHTML = items.map((p, i) => card(p, i % 4, '(max-width:900px) 50vw, 25vw')).join('');
+  more.href = `${SITE}/collections/${col}`;
+  more.innerHTML = `Xem tất cả ${count(col)} mẫu ${name.toLowerCase()} ${AR}`;
+  watch(grid);
+}
+tabsEl.addEventListener('click', e => {
+  const t = e.target.closest('.tab'); if (!t || t.classList.contains('on')) return;
+  $$('.tab', tabsEl).forEach(x => x.classList.toggle('on', x === t));
+  grid.classList.add('out');
+  setTimeout(() => { fillGrid(t.dataset.col); grid.classList.remove('out'); queueMeasure(); }, 340);
+});
+
+const rail = $('#rail');
+rail.innerHTML = D.products['trang-suc-vang'].filter(p => p.p > 0).map((p, i) => card(p, Math.min(i, 4), '(max-width:900px) 60vw, 24vw')).join('');
+
+const setImg = (id, u) => { $(id).src = u.includes('theme.hstatic') ? u : sz(u, '1024x1024'); };
+setImg('#storyMain', THEME + 'block_home_category1.jpg?v=156');
+setImg('#storySide', pic('hoa-tai', 'hoa-tai-er390k-003-vh') || THEME + 'block_home_category2.jpg?v=156');
+setImg('#visitImg', THEME + 'slideshow_1.jpg?v=156');
+
+const LOOK = [
+  ['hoa-tai', 'ancafe-accessories-hoa-tai-er250k-001', 1], ['lac-tay', 'lac-tay-bl290k-003', 0],
+  ['nhom-day-chuyen', 'ancafe-accessories-day-chuyen-nl850k-002-vh', 1], ['nhan', 'nhan-r250k-068-12', 0],
+  ['trang-suc-vang', 'ancafe-shop-doi-hoa-tai-vang-14k-chuoi-hat-bi', 0], ['lac-tay', 'lac-tay-bl290k-010', 1],
+  ['nhan-vien-chu-dinh-hon', 'nhan-vien-chu-5-4li-timeless-solitaire-ring', 0], ['nhom-day-chuyen', 'day-chuyen-nl350k-012', 1],
+].map(([c, h, i]) => ({ p: find(c, h), u: pic(c, h, i) })).filter(x => x.u);
+const speeds = [-0.07, 0.05, -0.11, 0.03];
+$('#lookCols').innerHTML = [0, 1, 2, 3].map(c => `<div class="look-col" data-plx="${speeds[c]}">${
+  LOOK.filter((_, i) => i % 4 === c).map(x => `<a href="${SITE}/products/${x.p.h}" target="_blank" rel="noopener" data-cursor="Xem"><div class="ph clip" style="--d:${c * 80}ms">${imgTag(x.u, x.p.t, '(max-width:900px) 50vw, 25vw')}</div></a>`).join('')}</div>`).join('');
+
+/* ---------- reveal ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -7% 0px', threshold: 0.06 });
+function watch(root = document) { $$('.rv,.split,.clip,.fw', root).forEach(el => { if (!el.classList.contains('in')) io.observe(el); }); }
+watch();
+document.addEventListener('pointerover', e => {
+  const c = e.target.closest && e.target.closest('.card'); if (!c) return;
+  const b = $('img.b[data-src]', c); if (b) { b.src = b.dataset.src; b.removeAttribute('data-src'); }
+});
+
+/* ---------- chữ khổng lồ: tự co theo bề ngang ---------- */
+const wm = $('#wm'), heroIn = $('#heroIn'), fw = $('#fw'), model = $('#model');
+function fitWord(el, gapEm) {
+  el.style.fontSize = '100px';
+  const w = [...el.children].reduce((s, c) => s + c.getBoundingClientRect().width, 0);
+  const fs = el.clientWidth / (w / 100 + gapEm);
+  el.style.fontSize = fs.toFixed(2) + 'px';
+  return fs;
+}
+function fitAll() {
+  const fs = fitWord(wm, innerWidth > 900 ? 1.0 : 0.34);
+  heroIn.style.setProperty('--fs', fs.toFixed(1) + 'px');
+  heroIn.style.setProperty('--mw', model.offsetWidth + 'px');
+  fitWord(fw, 0.6);
+}
+
+/* ---------- cuộn mượt (quán tính cho con lăn chuột) ---------- */
+let locked = false;
+const smooth = (() => {
+  let target = scrollY, cur = scrollY, running = false;
+  const on = fine && !reduced;
+  const max = () => document.documentElement.scrollHeight - innerHeight;
+  const stop = () => { running = false; };
+  function tick() {
+    if (!running) return;
+    cur += (target - cur) * 0.1;
+    if (Math.abs(target - cur) < 0.4) { cur = target; running = false; }
+    scrollTo(0, cur);
+    if (running) requestAnimationFrame(tick);
+  }
+  function go() { if (!running) { running = true; cur = scrollY; requestAnimationFrame(tick); } }
+  if (on) {
+    addEventListener('wheel', e => {
+      if (e.ctrlKey || locked || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      let d = e.deltaY; if (e.deltaMode === 1) d *= 34; else if (e.deltaMode === 2) d *= innerHeight;
+      if (!running) target = scrollY;
+      target = clamp(target + d, 0, max()); go();
+    }, { passive: false });
+    addEventListener('keydown', stop); addEventListener('pointerdown', stop); addEventListener('touchstart', stop, { passive: true });
+  }
+  return { to(y) { y = clamp(y, 0, max()); if (!on) { scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' }); return; } target = y; go(); } };
+})();
+const docTop = el => { let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; };
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const id = a.getAttribute('href'); const el = id.length > 1 && $(id); if (!el) return;
+  e.preventDefault(); closeMenu();
+  smooth.to(id === '#top' ? 0 : docTop(el) - (['cats', 'bespoke'].includes(el.id) ? 0 : 70));
+});
+
+/* ---------- menu, giỏ hàng (minh họa), toast ---------- */
+const hdr = $('#hdr'), burger = $('#burger');
+function closeMenu() { document.body.classList.remove('menu-open'); locked = false; }
+burger.addEventListener('click', () => { locked = document.body.classList.toggle('menu-open'); if (locked) hdr.classList.remove('hide'); });
+let cartN = 0, toastT;
+const toast = $('#toast'), cartEl = $('#cartN');
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-add]'); if (!b) return;
+  cartEl.textContent = ++cartN; cartEl.classList.add('pop'); setTimeout(() => cartEl.classList.remove('pop'), 380);
+  hdr.classList.remove('hide');
+  toast.textContent = `Đã thêm “${b.dataset.add}” vào giỏ`; toast.classList.add('on');
+  clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('on'), 2400);
+});
+
+/* ---------- rail kéo ngang ---------- */
+const railBar = $('#railBar');
+{ let down = false, sx = 0, sl = 0, v = 0, lx = 0, moved = 0, raf;
+  rail.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; down = true; sx = lx = e.clientX; sl = rail.scrollLeft; moved = v = 0; cancelAnimationFrame(raf); });
+  addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); if (moved > 4) rail.classList.add('drag'); rail.scrollLeft = sl - dx; v = e.clientX - lx; lx = e.clientX; });
+  addEventListener('pointerup', () => { if (!down) return; down = false; rail.classList.remove('drag');
+    (function glide() { if (Math.abs(v) < 0.4) return; rail.scrollLeft -= v; v *= 0.94; raf = requestAnimationFrame(glide); })(); });
+  rail.addEventListener('click', e => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
+  rail.addEventListener('dragstart', e => e.preventDefault());
+  const upd = () => { const m = rail.scrollWidth - rail.clientWidth; const f = rail.clientWidth / rail.scrollWidth; railBar.style.transform = `translateX(${(m ? rail.scrollLeft / m : 0) * (1 - f) * 100}%) scaleX(${f})`; };
+  rail.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  const step = dir => rail.scrollBy({ left: dir * rail.clientWidth * 0.6, behavior: 'smooth' });
+  $('#railPrev').onclick = () => step(-1); $('#railNext').onclick = () => step(1); }
+
+/* ---------- đo đạc + vòng lặp hiệu ứng theo cuộn ---------- */
+const cats = $('#cats'), catsBar = $('#catsBar'), catsBg = $('#catsBg'), modelImg = $('#modelImg'), wmA = $('#wmA'), wmB = $('#wmB'),
+      heroSide = $('#heroSide'), cTile = $('#cTile'), mTile = $('#mTileWrap'), ticker = $('#ticker'), statement = $('#statement'), cursor = $('#cursor'),
+      bespoke = $('#bespoke'), bsHand = $('#bsHand'), bsGiant = $('#bsGiant'), bsCount = $('#bsCount'), bsSteps = $$('.bs-step');
+let vh = innerHeight, vw = innerWidth, plx = [], plxIn = [], pinOn = false, dist = 0, catsTop = 0, st = { top: 0, h: 0 }, steps = [], bs = { top: 0, h: 1 }, tickHalf = 1;
+function measure() {
+  vh = innerHeight; vw = innerWidth;
+  fitAll();
+  pinOn = mqPin.matches && !reduced;
+  track.style.transform = '';
+  if (pinOn) { dist = Math.max(0, track.scrollWidth - track.parentElement.clientWidth); cats.style.height = (vh + dist) + 'px'; }
+  else { cats.style.height = ''; catImgs.forEach(i => i.style.transform = ''); }
+  catsTop = docTop(cats);
+  plx = reduced ? [] : $$('[data-plx]').map(el => ({ el, s: +el.dataset.plx, top: docTop(el), h: el.offsetHeight }));
+  plxIn = reduced ? [] : $$('[data-plxin]').map(el => ({ el: $('img', el), s: +el.dataset.plxin, top: docTop(el), h: el.offsetHeight }));
+  st = { top: docTop(statement), h: statement.offsetHeight };
+  steps = bsSteps.map(el => docTop(el) + el.offsetHeight / 2);
+  bs = { top: docTop(bespoke), h: bespoke.offsetHeight };
+  tickHalf = ticker.scrollWidth / 2 || 1;
+  lastY = -1;
+}
+let mT; const queueMeasure = () => { clearTimeout(mT); mT = setTimeout(measure, 120); };
+addEventListener('resize', queueMeasure);
+new ResizeObserver(queueMeasure).observe(document.body);
+
+let lastY = -1, prevY = scrollY, vel = 0, tickX = 0, tickDir = -1, bsOn = 0, cx = 0, cy = 0, tx = 0, ty = 0;
+function update(y) {
+  hdr.classList.toggle('scrolled', y > 40);
+  if (!locked) { if (y > prevY + 3 && y > 500) hdr.classList.add('hide'); else if (y < prevY - 3 || y < 500) hdr.classList.remove('hide'); }
+  if (reduced) return;
+  const mid = y + vh / 2;
+  // hero: chữ tách đôi, người mẫu và các ô trôi lệch tốc độ
+  if (y < vh * 1.15) {
+    const hp = clamp(y / vh, 0, 1), big = vw > 900;
+    wmA.style.transform = `translate3d(${(-hp * 9).toFixed(2)}%,0,0)`;
+    wmB.style.transform = `translate3d(${(hp * 6).toFixed(2)}%,0,0)`;
+    wm.style.transform = `translate3d(0,${(hp * (big ? 150 : 40)).toFixed(1)}px,0)`;
+    modelImg.style.setProperty('--my', (hp * (big ? 60 : 0)).toFixed(1) + 'px');
+    modelImg.style.setProperty('--ms', (1 + hp * 0.07).toFixed(4));
+    if (big) { heroSide.style.transform = `translate3d(0,${(-hp * 110).toFixed(1)}px,0)`; cTile.style.translate = `0 ${(-hp * 70).toFixed(1)}px`; mTile.style.translate = `0 ${(-hp * 130).toFixed(1)}px`; }
+  }
+  for (const p of plx) { const c = p.top + p.h / 2 - mid; if (Math.abs(c) < vh + p.h) p.el.style.transform = `translate3d(0,${(c * p.s).toFixed(1)}px,0)`; }
+  for (const p of plxIn) { const c = p.top + p.h / 2 - mid; if (Math.abs(c) < vh + p.h) p.el.style.transform = `translate3d(0,${clamp(c * p.s, -p.h * 0.115, p.h * 0.115).toFixed(1)}px,0)`; }
+  // statement
+  const sp = clamp((y + vh * 0.8 - st.top) / (st.h * 0.82), 0, 1) * (stWords.length + 2);
+  stWords.forEach((w, i) => w.style.opacity = (0.12 + 0.88 * clamp(sp - i, 0, 1)).toFixed(2));
+  // collections cuộn ngang
+  if (pinOn && dist) {
+    const pr = clamp((y - catsTop) / dist, 0, 1);
+    track.style.transform = `translate3d(${(-pr * dist).toFixed(1)}px,0,0)`;
+    catsBar.style.transform = `scaleX(${pr.toFixed(4)})`;
+    catsBg.style.transform = `translate3d(${(18 - pr * 60).toFixed(2)}%,0,0)`;
+    const sh = (0.5 - pr) * 2;
+    catImgs.forEach(i => i.style.transform = `translate3d(${(sh * 5.5).toFixed(2)}%,0,0)`);
+  }
+  // bespoke: bàn tay cầm nhẫn trượt vào từ mép trái
+  if (y + vh > bs.top && y < bs.top + bs.h) {
+    const enter = clamp((y + vh - bs.top) / vh, 0, 1), through = clamp((y - bs.top) / Math.max(1, bs.h - vh), 0, 1);
+    const e = 1 - Math.pow(1 - enter, 3);
+    bsHand.style.transform = `translate3d(${(-62 * (1 - e)).toFixed(2)}%,${(-through * 3).toFixed(2)}%,0) rotate(${(-9 * (1 - e)).toFixed(2)}deg) scale(${(1 + through * 0.07).toFixed(4)})`;
+    bsGiant.style.transform = `translate3d(${(8 * (1 - e) - through * 5).toFixed(2)}%,0,0)`;
+    let best = 0, bd = 1e9; steps.forEach((c, i) => { const d = Math.abs(c - mid); if (d < bd) { bd = d; best = i; } });
+    if (best !== bsOn) { bsSteps.forEach((s, i) => s.classList.toggle('on', i === best)); bsCount.textContent = `[ 0${best + 1} / 03 ]`; bsOn = best; }
+  }
+}
+function frame() {
+  const y = scrollY, dy = y - prevY;
+  vel += (dy - vel) * 0.18;
+  if (y !== lastY) { update(y); lastY = y; }
+  if (!reduced) {
+    if (Math.abs(dy) > 0.5) tickDir = dy > 0 ? -1 : 1;
+    tickX += tickDir * (0.8 + Math.min(Math.abs(vel) * 0.34, 28));
+    if (tickX <= -tickHalf) tickX += tickHalf; if (tickX > 0) tickX -= tickHalf;
+    ticker.style.transform = `translate3d(${tickX.toFixed(1)}px,0,0) skewX(${clamp(-vel * 0.1, -4, 4).toFixed(2)}deg)`;
+    if (fine) { cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2; cursor.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`; }
+  }
+  prevY = y;
+  requestAnimationFrame(frame);
+}
+if (fine && !reduced) addEventListener('pointermove', e => {
+  tx = e.clientX; ty = e.clientY;
+  const t = e.target.closest && e.target.closest('[data-cursor]');
+  cursor.classList.toggle('on', !!t); if (t) cursor.firstElementChild.textContent = t.dataset.cursor;
+}, { passive: true });
+
+/* ---------- khởi động ---------- */
+fillGrid('nhan');
+measure();
+requestAnimationFrame(frame);
+const t0 = performance.now();
+let went = false;
+const ready = () => { if (went) return; went = true; setTimeout(() => { measure(); document.body.classList.add('ready'); setTimeout(() => document.body.classList.add('settled'), 2600); }, Math.max(0, 1000 - (performance.now() - t0))); };
+const fontsOk = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+const imgOk = new Promise(r => { if (modelImg.complete) r(); else modelImg.onload = modelImg.onerror = r; });
+Promise.all([fontsOk, imgOk]).then(ready);
+setTimeout(ready, 3500);
+addEventListener('load', measure);
+fontsOk.then(measure);
+})();
+</script>
+</body>
+</html>
