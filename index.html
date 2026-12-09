@@ -254,14 +254,28 @@ body.settled .model-img img{transition:none}
 .arrows{display:flex;gap:8px}
 .arrows .sq{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .arrows .sq:hover{background:var(--ink);color:#fff}
-.rail{display:flex;overflow-x:auto;padding:0 var(--m);scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch;border-block:1px solid var(--line)}
+.rail{display:flex;overflow-x:auto;overflow-y:hidden;padding:0 var(--m);scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch;border-block:1px solid var(--line)}
 .rail::-webkit-scrollbar{display:none}
 .rail.drag{cursor:grabbing}
+.rail .card.rv{transform:none}
 .rail .card{flex:none;width:clamp(240px,23.6vw,350px);padding:14px 14px 0;border-right:1px solid var(--line)}
 .rail .card:first-child{border-left:1px solid var(--line)}
 .rail img{-webkit-user-drag:none;user-select:none}
-.rail-bar{margin:28px calc(var(--m) + var(--pad)) 0;height:1px;background:var(--line)}
-.rail-bar i{display:block;height:3px;margin-top:-1px;width:100%;background:var(--ink);transform-origin:left;transform:scaleX(.2)}
+.rail-wrap{position:relative}
+.rail{user-select:none}
+.rail a{cursor:grab}
+.rail.drag a{cursor:grabbing}
+.rail:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.rail-nav{position:absolute;z-index:3;top:calc((clamp(240px,23.6vw,350px) - 28px)*.625 + 14px);width:64px;height:64px;margin-top:-32px;transition:opacity .35s,background .45s var(--ease),color .45s}
+.rail-nav.prev{left:var(--m)}
+.rail-nav.next{right:var(--m)}
+.rail-nav:disabled{opacity:0;pointer-events:none}
+.rail-nav svg{width:20px;height:20px}
+.rail-hint{color:var(--mute)}
+.rail-bar{position:relative;margin:18px calc(var(--m) + var(--pad)) 0;height:22px;cursor:pointer;touch-action:none}
+.rail-bar::before{content:"";position:absolute;left:0;right:0;top:10px;height:1px;background:var(--line)}
+.rail-bar i{position:absolute;left:0;top:9px;height:3px;width:100%;background:var(--ink);transform-origin:left;transform:scaleX(.2);transition:height .25s var(--ease),top .25s var(--ease)}
+.rail-bar:hover i{height:7px;top:7px}
 
 /* ---------- story ---------- */
 .story{background:var(--gray);margin:0 var(--m);padding:clamp(70px,8vw,130px) var(--pad);display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(30px,6vw,110px);align-items:end}
@@ -349,9 +363,10 @@ body.settled .model-img img{transition:none}
   .cats-bg{display:none}
   .cats-intro{width:auto;padding:0 var(--pad) 30px}
   .cats-intro p{margin-top:16px}
-  .cats-track{width:auto;overflow-x:auto;align-items:stretch;gap:10px;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .cats-track{width:auto;overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;align-items:stretch;gap:10px;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
   .cats-track::-webkit-scrollbar{display:none}
   .cats-track.nudging{scroll-snap-type:none}
+  .cats-track .cat.rv{transform:none}
   .cat{scroll-snap-align:start}
   .cat .ph{height:auto;width:78vw}
   .cats-end{width:78vw;scroll-snap-align:start}
@@ -396,12 +411,13 @@ body.settled .model-img img{transition:none}
   .model-side .cta{display:none}
 }
 @media (hover:none){
+  .rail-nav,.rail-hint{display:none}
   .cursor{display:none}
   .quick{padding:0}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0ms!important}
-  .cats-pin{position:static;height:auto;padding:70px 0}.cats-track{width:auto;overflow-x:auto}
+  .cats-pin{position:static;height:auto;padding:70px 0}.cats-track{width:auto;overflow-x:auto;overflow-y:hidden}
   .rv,.hf{opacity:1;transform:none}.line>span,.wm i,.fw i{transform:none}.clip img,.model-img{clip-path:none}
   .st-text span{opacity:1}
 }
@@ -547,13 +563,14 @@ body.settled .model-img img{transition:none}
       <span class="tag rv">[ Trang sức vàng ]</span>
       <h2 class="disp h2 split"><span class="line"><span>Vàng 14K, giữ được lâu</span></span></h2>
     </div>
-    <div class="arrows rv">
-      <button class="sq" id="railPrev" aria-label="Trước"><svg><use href="#al"/></svg></button>
-      <button class="sq" id="railNext" aria-label="Sau"><svg><use href="#an"/></svg></button>
-    </div>
+    <span class="tag rail-hint rv">( Kéo ngang, hoặc bấm mũi tên )</span>
   </div>
-  <div class="rail" id="rail"></div>
-  <div class="rail-bar"><i id="railBar"></i></div>
+  <div class="rail-wrap">
+    <button class="sq rail-nav prev" id="railPrev" aria-label="Xem các mẫu trước" disabled><svg><use href="#al"/></svg></button>
+    <div class="rail" id="rail" tabindex="0" aria-label="Trang sức vàng, dùng phím mũi tên trái phải để xem"></div>
+    <button class="sq rail-nav next" id="railNext" aria-label="Xem các mẫu tiếp theo"><svg><use href="#an"/></svg></button>
+  </div>
+  <div class="rail-bar" id="railTrack"><i id="railBar"></i></div>
 </section>
 
 <section class="story" id="story">
@@ -848,17 +865,32 @@ document.addEventListener('click', e => {
 });
 
 /* ---------- rail kéo ngang ---------- */
-const railBar = $('#railBar');
-{ let down = false, sx = 0, sl = 0, v = 0, lx = 0, moved = 0, raf;
-  rail.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; down = true; sx = lx = e.clientX; sl = rail.scrollLeft; moved = v = 0; cancelAnimationFrame(raf); });
-  addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); if (moved > 4) rail.classList.add('drag'); rail.scrollLeft = sl - dx; v = e.clientX - lx; lx = e.clientX; });
-  addEventListener('pointerup', () => { if (!down) return; down = false; rail.classList.remove('drag');
-    (function glide() { if (Math.abs(v) < 0.4) return; rail.scrollLeft -= v; v *= 0.94; raf = requestAnimationFrame(glide); })(); });
+const railBar = $('#railBar'), prevB = $('#railPrev'), nextB = $('#railNext');
+{ let down = false, sx = 0, sl = 0, v = 0, lx = 0, lt = 0, moved = 0, raf;   // v: px mỗi mili-giây
+  rail.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; down = true; sx = lx = e.clientX; lt = e.timeStamp; sl = rail.scrollLeft; moved = v = 0; cancelAnimationFrame(raf); });
+  addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); if (moved > 4) rail.classList.add('drag'); rail.scrollLeft = sl - dx;
+    const dt = Math.max(1, e.timeStamp - lt); v = 0.55 * v + 0.45 * ((e.clientX - lx) / dt); lx = e.clientX; lt = e.timeStamp; });
+  // thả chuột: trượt thêm theo đà rồi tự dừng đúng mép thẻ
+  const settle = () => { const c = rail.querySelector('.card'); if (!c || moved < 5) return; const w = c.getBoundingClientRect().width, m = rail.scrollWidth - rail.clientWidth;
+    if (rail.scrollLeft < m - 4) rail.scrollTo({ left: Math.round(rail.scrollLeft / w) * w, behavior: reduced ? 'auto' : 'smooth' }); };
+  addEventListener('pointerup', e => { if (!down) return; down = false; rail.classList.remove('drag');
+    v = e.timeStamp - lt > 90 ? 0 : clamp(v, -2.6, 2.6); let gt = 0;
+    const glide = ts => { const dt = gt ? Math.min(40, ts - gt) : 16.7; gt = ts; if (Math.abs(v) < 0.03) { settle(); return; } rail.scrollLeft -= v * dt; v *= Math.pow(0.93, dt / 16.67); raf = requestAnimationFrame(glide); };
+    raf = requestAnimationFrame(glide); });
   rail.addEventListener('click', e => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
   rail.addEventListener('dragstart', e => e.preventDefault());
-  const upd = () => { const m = rail.scrollWidth - rail.clientWidth; const f = rail.clientWidth / rail.scrollWidth; railBar.style.transform = `translateX(${(m ? rail.scrollLeft / m : 0) * (1 - f) * 100}%) scaleX(${f})`; };
+  const upd = () => { const m = rail.scrollWidth - rail.clientWidth; const f = rail.clientWidth / rail.scrollWidth; railBar.style.transform = `translateX(${(m ? rail.scrollLeft / m : 0) * (1 - f) * 100}%) scaleX(${f})`; prevB.disabled = rail.scrollLeft < 4; nextB.disabled = rail.scrollLeft > m - 4; };
   rail.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
-  const step = dir => rail.scrollBy({ left: dir * rail.clientWidth * 0.6, behavior: 'smooth' });
+  // mũi tên: nhảy theo số thẻ đang thấy trọn (trừ 1 thẻ để không mất mạch), luôn dừng đúng mép thẻ
+  const step = dir => { const c = rail.querySelector('.card'), w = c ? c.getBoundingClientRect().width : 300, n = Math.max(1, Math.floor(rail.clientWidth / w) - 1), m = rail.scrollWidth - rail.clientWidth;
+    rail.scrollTo({ left: clamp(Math.round((rail.scrollLeft + dir * n * w) / w) * w, 0, m), behavior: reduced ? 'auto' : 'smooth' }); };
+  rail.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
+  // thanh tiến độ bấm và kéo được như thanh cuộn
+  const rt = $('#railTrack'); let scrub = false;
+  const seek = e => { const r = rt.getBoundingClientRect(), f = rail.clientWidth / rail.scrollWidth; rail.scrollLeft = clamp(((e.clientX - r.left) / r.width - f / 2) / Math.max(1e-3, 1 - f), 0, 1) * (rail.scrollWidth - rail.clientWidth); };
+  rt.addEventListener('pointerdown', e => { scrub = true; rt.setPointerCapture(e.pointerId); seek(e); });
+  rt.addEventListener('pointermove', e => { if (scrub) seek(e); });
+  rt.addEventListener('pointerup', () => { scrub = false; }); rt.addEventListener('pointercancel', () => { scrub = false; });
   $('#railPrev').onclick = () => step(-1); $('#railNext').onclick = () => step(1); }
 
 /* ---------- đo đạc + vòng lặp hiệu ứng theo cuộn ---------- */
