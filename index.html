@@ -88,10 +88,9 @@ body.ready .loader b{opacity:0}
 .nav .cur::before{content:"[ "}.nav .cur::after{content:" ]"}
 .cart-n{display:inline-grid;place-items:center;min-width:20px;height:20px;background:var(--ink);color:#fff;font-size:11px;font-weight:500;margin-left:7px;padding:0 5px;vertical-align:1px;transition:transform .4s var(--ease),background .4s,color .4s}
 .cart-n.pop{transform:scale(1.45);background:var(--pink);color:var(--ink)}
-.bar-logo{position:absolute;left:50%;top:50%;width:122px;transform:translate(-50%,-50%);opacity:0;transition:opacity .45s;pointer-events:none}
+.bar-logo{position:absolute;left:50%;top:50%;height:42px;transform:translate(-50%,-50%);opacity:0;transition:opacity .45s;pointer-events:none}
 .hdr.scrolled .bar-logo{opacity:1;pointer-events:auto}
-.logo{position:relative;display:block;aspect-ratio:4.3;overflow:hidden}
-.logo img{position:absolute;max-width:none;width:139%;left:-19.5%;top:-203%;filter:url(#logoInk)}
+.bar-logo img{display:block;height:100%;width:auto}
 .burger{display:none;width:26px;height:14px;position:relative}
 .burger i{position:absolute;left:0;width:100%;height:1px;background:currentColor;transition:transform .5s var(--ease),top .5s var(--ease)}
 .burger i:first-child{top:2px}.burger i:last-child{top:11px}
@@ -418,7 +417,7 @@ body.settled .model-img img{transition:none}
       <a href="#bespoke">Nhẫn cưới</a>
       <a href="#story">Câu chuyện</a>
     </nav>
-    <a class="bar-logo" href="#top" aria-label="Ancafe Accessories"><span class="logo"><img src="https://theme.hstatic.net/200000490195/1000842369/14/logo.png?v=156" alt="Ancafe Accessories"></span></a>
+    <a class="bar-logo" href="#top" aria-label="Ancafe Accessories"><img src="assets/logo.png" alt="Ancafe Accessories" width="673" height="288"></a>
     <nav class="nav r" aria-label="Tiện ích">
       <a class="hide-m" href="#visit">Cửa hàng</a>
       <a class="hide-m" href="https://ancafeshop.com/search" target="_blank" rel="noopener">Tìm kiếm</a>
