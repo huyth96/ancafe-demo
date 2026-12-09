@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.hstatic.net">
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100;200;300&family=Be+Vietnam+Pro:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/logo.png">
 <link rel="preload" as="image" href="assets/hero-model.webp" fetchpriority="high">
 <style>
 :root{
@@ -72,6 +73,7 @@ a:hover>.sq svg+svg,.hov:hover .sq svg+svg{transform:none}
 .loader i{background:var(--pink);box-shadow:inset -1px 0 0 var(--line-w);transition:transform 1s var(--io);transition-delay:calc(var(--i)*70ms)}
 .loader b{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink);font:100 clamp(40px,6vw,88px)/1 var(--disp);transition:opacity .35s}
 .loader b span{animation:lf 1s var(--ease) both}
+.loader b img{display:block;width:clamp(200px,24vw,340px);height:auto}
 @keyframes lf{from{opacity:0;transform:translateY(24px)}}
 body.ready .loader i{transform:translateY(-101%)}
 body.ready .loader b{opacity:0}
@@ -192,6 +194,7 @@ body.settled .model-img img{transition:none}
 .cats-end{flex:none;width:min(30vw,380px);display:grid;gap:10px;align-content:center}
 .cats-bar{position:absolute;left:var(--pad);right:var(--pad);bottom:30px;height:1px;background:rgba(20,20,20,.16)}
 .cats-bar i{display:block;height:3px;margin-top:-1px;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+.cats-count{display:none}
 
 /* ---------- shop ---------- */
 .shop{padding:clamp(90px,10vw,160px) var(--m) clamp(70px,8vw,120px)}
@@ -341,12 +344,19 @@ body.settled .model-img img{transition:none}
   .c-tile .ph{aspect-ratio:1/1.22}
   .scroll-cue{display:none}
   .statement{grid-template-columns:1fr}
-  .cats-pin{height:100svh}
+  .cats{padding:64px 0 46px}
+  .cats-pin{position:static;height:auto;overflow:visible;display:block}
   .cats-bg{display:none}
-  .cats-intro{width:76vw;padding-right:6vw}
-  .cat .ph{height:auto;width:76vw}
-  .cats-end{width:72vw}
-  .cats-bar{bottom:22px}
+  .cats-intro{width:auto;padding:0 var(--pad) 30px}
+  .cats-intro p{margin-top:16px}
+  .cats-track{width:auto;overflow-x:auto;align-items:stretch;gap:10px;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .cats-track::-webkit-scrollbar{display:none}
+  .cats-track.nudging{scroll-snap-type:none}
+  .cat{scroll-snap-align:start}
+  .cat .ph{height:auto;width:78vw}
+  .cats-end{width:78vw;scroll-snap-align:start}
+  .cats-bar{position:static;margin:24px var(--pad) 0}
+  .cats-count{display:block;margin:12px var(--pad) 0;text-align:right}
   .grid{grid-template-columns:repeat(2,1fr)}
   .grid .card:nth-child(3n+1){border-left:0}.grid .card:nth-child(2n+1){border-left:1px solid var(--line)}
   .grid .card,.rail .card{padding:8px 8px 0}
@@ -406,7 +416,7 @@ body.settled .model-img img{transition:none}
   <symbol id="an" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></symbol>
 </defs></svg>
 
-<div class="loader" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><b><span>An cafe</span></b></div>
+<div class="loader" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><b><span><img src="assets/logo.png" alt="Ancafe Accessories" width="673" height="288"></span></b></div>
 
 <header class="hdr" id="hdr">
   <div class="bar">
@@ -483,6 +493,7 @@ body.settled .model-img img{transition:none}
       </div>
     </div>
     <div class="cats-bar"><i id="catsBar"></i></div>
+    <span class="cats-count tag" id="catsCount">[ 01 / 06 ]</span>
   </div>
 </section>
 
@@ -854,14 +865,18 @@ const railBar = $('#railBar');
 const cats = $('#cats'), catsBar = $('#catsBar'), catsBg = $('#catsBg'), modelImg = $('#modelImg'), wmA = $('#wmA'), wmB = $('#wmB'),
       heroSide = $('#heroSide'), cTile = $('#cTile'), mTile = $('#mTileWrap'), ticker = $('#ticker'), statement = $('#statement'), cursor = $('#cursor'),
       bespoke = $('#bespoke'), bsHand = $('#bsHand'), bsGiant = $('#bsGiant'), bsCount = $('#bsCount'), bsSteps = $$('.bs-step');
-let vh = innerHeight, vw = innerWidth, plx = [], plxIn = [], pinOn = false, pinK = 1, dist = 0, catsTop = 0, st = { top: 0, h: 0 }, steps = [], bs = { top: 0, h: 1 }, tickHalf = 1;
+let vh = innerHeight, vw = innerWidth, plx = [], plxIn = [], pinOn = false, pinK = 1, trackPad = 0, trackTop = 1e9, dist = 0, catsTop = 0, st = { top: 0, h: 0 }, steps = [], bs = { top: 0, h: 1 }, tickHalf = 1;
 function measure() {
   vh = innerHeight; vw = innerWidth;
   fitAll();
-  pinOn = !reduced; pinK = vw <= 900 ? 1.7 : 1;
+  const swipe = vw <= 900;   // điện thoại: vuốt ngang bằng tay; tiêu đề nằm trên dải thẻ
+  if (swipe && catsIntro.parentElement === track) track.parentElement.insertBefore(catsIntro, track);
+  if (!swipe && catsIntro.parentElement !== track) track.insertBefore(catsIntro, track.firstChild);
+  pinOn = !reduced && !swipe; pinK = 1;
   track.style.transform = '';
   if (pinOn) { dist = Math.max(0, track.scrollWidth - track.parentElement.clientWidth); cats.style.height = (vh + dist / pinK) + 'px'; }
-  else { cats.style.height = ''; catImgs.forEach(i => i.style.transform = ''); }
+  else { cats.style.height = ''; catImgs.forEach(i => i.style.transform = ''); trackPad = parseFloat(getComputedStyle(track).paddingLeft) || 0; swipeSync(); }
+  trackTop = docTop(track);
   catsTop = docTop(cats);
   plx = reduced ? [] : $$('[data-plx]').map(el => ({ el, s: +el.dataset.plx, top: docTop(el), h: el.offsetHeight }));
   plxIn = reduced ? [] : $$('[data-plxin]').map(el => ({ el: $('img', el), s: +el.dataset.plxin, top: docTop(el), h: el.offsetHeight }));
@@ -871,6 +886,33 @@ function measure() {
   tickHalf = ticker.scrollWidth / 2 || 1;
   lastY = -1;
 }
+// vuốt ngang trên điện thoại: thanh tiến độ + số đếm, và một lần nhích nhẹ để gợi ý vuốt được
+const catsIntro = $('.cats-intro'), catsCount = $('#catsCount'), catCards = $$('.cat', track);
+function swipeSync() {
+  if (pinOn) return;
+  const max = track.scrollWidth - track.clientWidth, x = track.scrollLeft;
+  catsBar.style.transform = `scaleX(${clamp(max > 0 ? x / max : 0, 0.05, 1).toFixed(4)})`;
+  let best = 0, bd = 1e9;
+  catCards.forEach((c, i) => { const d = Math.abs(c.offsetLeft - trackPad - x); if (d < bd) { bd = d; best = i; } });
+  if (max > 0 && x >= max - 2) best = catCards.length - 1;
+  catsCount.textContent = `[ 0${best + 1} / 0${catCards.length} ]`;
+}
+track.addEventListener('scroll', swipeSync, { passive: true });
+let nudged = false, nudgeRaf = 0;
+function nudge() {
+  nudged = true;
+  if (track.scrollLeft > 2) return;
+  track.classList.add('nudging');
+  const t0 = performance.now(), A = Math.min(84, vw * 0.2), D = 1300;
+  const step = now => {
+    const p = clamp((now - t0) / D, 0, 1), e = Math.sin(Math.PI * p);
+    track.scrollLeft = A * e * e;
+    if (p < 1 && track.classList.contains('nudging')) nudgeRaf = requestAnimationFrame(step);
+    else { track.scrollLeft = 0; track.classList.remove('nudging'); }
+  };
+  nudgeRaf = requestAnimationFrame(step);
+}
+track.addEventListener('touchstart', () => { if (track.classList.contains('nudging')) { cancelAnimationFrame(nudgeRaf); track.classList.remove('nudging'); } }, { passive: true });
 let mT; const queueMeasure = () => { clearTimeout(mT); mT = setTimeout(measure, 120); };
 addEventListener('resize', queueMeasure);
 new ResizeObserver(queueMeasure).observe(document.body);
@@ -880,6 +922,7 @@ function update(y) {
   hdr.classList.toggle('scrolled', y > 40);
   if (!locked) { if (y > prevY + 3 && y > 500) hdr.classList.add('hide'); else if (y < prevY - 3 || y < 500) hdr.classList.remove('hide'); }
   if (reduced) return;
+  if (!pinOn && !nudged && y + vh * 0.62 > trackTop) nudge();
   const mid = y + vh / 2;
   // hero: chữ tách đôi, người mẫu và các ô trôi lệch tốc độ
   if (y < vh * 1.15) {
